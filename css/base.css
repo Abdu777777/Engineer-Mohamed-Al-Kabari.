@@ -1,0 +1,1522 @@
+
+/* ==========================================================================
+   Elegant Site Styles — RTL / Responsive / Accessible
+   برمجة عبدالرحمن احمد احمد عبده الكُباري
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box}*{margin:0}html:focus-within{scroll-behavior:smooth}html,body{height:100%}
+body{line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:.2px}
+img,video,canvas,svg{display:block;max-width:100%}input,button,textarea,select{font:inherit}a{color:inherit;text-decoration:none}
+ul[role="list"],ol[role="list"]{list-style:none}html[dir="rtl"] body{direction:rtl}
+:root{--bg:#0f1216;--surface:#12171e;--card:#151b23;--text:#e8edf2;--muted:#9aa8b6;--primary:#3b82f6;--primary-600:#2463d7;--accent:#00c7a5;--warning:#fbbf24;--danger:#ef4444;--success:#22c55e;--border:#1e2835;--shadow:0 10px 24px rgba(0,0,0,.18);--radius:16px;--radius-md:12px;--radius-sm:8px;--container:1140px}
+:root[data-theme="light"]{--bg:#f7fafc;--surface:#ffffff;--card:#ffffff;--text:#111827;--muted:#6b7280;--primary:#1d4ed8;--primary-600:#163fb3;--accent:#089e83;--warning:#d97706;--danger:#dc2626;--success:#16a34a;--border:#e5eef6;--shadow:0 12px 24px rgba(17,24,39,.08)}
+body{background:radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb,var(--primary) 6%, transparent), transparent),linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg), #000 5%));color:var(--text);font-family:"Tajawal","Cairo","Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic",sans-serif;font-size:16px}
+.container{max-width:var(--container);margin-inline:auto;padding-inline:20px}.grid{display:grid;gap:18px}.grid-2{grid-template-columns:1.1fr .9fr}.grid-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:960px){.grid-2,.grid-3{grid-template-columns:1fr}}
+header.site{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface),#000 8%));border-bottom:1px solid var(--border);backdrop-filter:saturate(1.15) blur(8px)}
+.bar{display:flex;align-items:center;gap:18px;padding-block:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.25px}
+nav{display:flex;flex-wrap:wrap;gap:10px 14px;margin-inline-start:auto}nav a{padding:.55rem .9rem;border-radius:999px;border:1px solid transparent;opacity:.9}nav a:hover{border-color:var(--border);opacity:1}nav a.is-active{background:color-mix(in srgb,var(--primary) 16%, transparent);border-color:color-mix(in srgb,var(--primary) 28%, var(--border))}
+.btn{--_bg:transparent;--_bd:var(--border);--_fg:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem 1rem;border-radius:999px;border:1px solid var(--_bd);background:var(--_bg);color:var(--_fg);box-shadow:var(--shadow);transform:translateZ(0)}.btn:hover{filter:saturate(1.06)}.btn:active{transform:translateY(1px)}.btn-primary{--_bg:linear-gradient(180deg,var(--primary),var(--primary-600));--_bd:transparent;color:#fff}.btn-ghost{--_bg:transparent;--_bd:var(--border)}
+.hero .badge{display:inline-block;background:color-mix(in srgb,var(--accent) 16%, transparent);padding:.35rem .7rem;border-radius:999px;border:1px dashed color-mix(in srgb,var(--accent) 30%, var(--border))}.hero h1{font-size:clamp(28px, 2.6vw + 1rem, 44px);line-height:1.2;margin-top:.35rem}
+.kpi{display:flex;gap:14px;flex-wrap:wrap}.kpi .item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;min-width:160px}.kpi .item h3{font-size:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}.table th,.table td{padding:12px 14px;border-bottom:1px solid var(--border)}
+.table thead th{background:color-mix(in srgb,var(--surface),#000 4%);text-align:start}.table.striped tr:nth-child(odd) td{background:color-mix(in srgb,var(--surface),#000 2%)}.table.hover tbody tr:hover td{background:color-mix(in srgb,var(--primary) 7%, transparent)}
+.tag{display:inline-block;padding:.35rem .7rem;border-radius:999px;background:color-mix(in srgb,var(--primary) 9%, transparent);border:1px solid color-mix(in srgb,var(--primary) 26%, var(--border))}
+.form-row{display:grid;gap:10px;margin-top:10px}.form-row.two{grid-template-columns:1fr 1fr}@media (max-width:760px){.form-row.two{grid-template-columns:1fr}}
+label{display:block;font-weight:700;margin-bottom:4px}input,textarea,select{width:100%;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface),#000 2%);color:var(--text);outline:0}
+input:focus,textarea:focus,select:focus{border-color:color-mix(in srgb,var(--primary), white 10%);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%, transparent)}
+small.error{display:block;color:#fff;background:linear-gradient(180deg,#ef4444,#dc2626);padding:.35rem .6rem;border-radius:10px;margin-top:6px}small.error[hidden]{display:none}
+.avatar{width:100%;max-width:240px;border-radius:20px;border:2px solid var(--border);margin-inline:auto}
+.timeline{display:grid;gap:14px;margin-top:12px}.timeline .entry{padding:14px;border-inline-start:3px solid var(--primary);background:color-mix(in srgb,var(--surface),#000 2%);border-radius:12px}.timeline .entry h3{font-size:18px;margin-bottom:4px}
+.gallery{--thumb:140px;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--thumb),1fr));gap:10px}.gallery figure{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--card)}.gallery figcaption{padding:6px 10px;color:var(--muted)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:70}.lightbox.open{display:flex}.lightbox img{max-width:min(92vw,1200px);max-height:86vh;border-radius:16px;box-shadow:var(--shadow);border:2px solid #fff}
+.footer{margin-top:40px;padding-block:24px;background:linear-gradient(180deg, color-mix(in srgb,var(--surface),#000 6%), var(--surface));border-top:1px solid var(--border)}
+[hidden]{display:none !important}.badge,.tag,.btn,.card,.table,.avatar,.timeline .entry{transition:all .2s ease}[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}[data-reveal].revealed{opacity:1;transform:none}
+#countdown{font-family:ui-monospace,Consolas,monospace;display:flex;gap:8px;flex-wrap:wrap}.count-chip{background:color-mix(in srgb,var(--primary) 16%, transparent);border:1px solid color-mix(in srgb,var(--primary) 30%, var(--border));padding:.45rem .6rem;border-radius:10px;min-width:72px;text-align:center}.count-chip b{display:block;font-size:18px}
+.toast{position:fixed;inset-inline-start:16px;inset-block-end:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:60;font-weight:600}.toast[hidden]{display:none}
+@keyframes float-y{from{transform:translateY(0)}50%{transform:translateY(-6px)}to{transform:translateY(0)}}.hero .card{animation:float-y 7s ease-in-out infinite}
+@media print{header.site,.theme-toggle,.toast{display:none !important}body{background:#fff;color:#000}.card,.table{border-color:#000}}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 60%, white);outline-offset:2px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.signature::after{content:"برمجة عبدالرحمن احمد احمد عبده الكُباري";display:block;margin-top:8px;font-weight:800;color:var(--muted)}
+.p-0{padding:0.0rem}.px-0{padding-inline:0.0rem}.py-0{padding-block:0.0rem}
+.m-0{margin:0.0rem}.mx-0{margin-inline:0.0rem}.my-0{margin-block:0.0rem}
+.p-2{padding:0.5rem}.px-2{padding-inline:0.5rem}.py-2{padding-block:0.5rem}
+.m-2{margin:0.5rem}.mx-2{margin-inline:0.5rem}.my-2{margin-block:0.5rem}
+.p-4{padding:1.0rem}.px-4{padding-inline:1.0rem}.py-4{padding-block:1.0rem}
+.m-4{margin:1.0rem}.mx-4{margin-inline:1.0rem}.my-4{margin-block:1.0rem}
+.p-6{padding:1.5rem}.px-6{padding-inline:1.5rem}.py-6{padding-block:1.5rem}
+.m-6{margin:1.5rem}.mx-6{margin-inline:1.5rem}.my-6{margin-block:1.5rem}
+.p-8{padding:2.0rem}.px-8{padding-inline:2.0rem}.py-8{padding-block:2.0rem}
+.m-8{margin:2.0rem}.mx-8{margin-inline:2.0rem}.my-8{margin-block:2.0rem}
+.p-10{padding:2.5rem}.px-10{padding-inline:2.5rem}.py-10{padding-block:2.5rem}
+.m-10{margin:2.5rem}.mx-10{margin-inline:2.5rem}.my-10{margin-block:2.5rem}
+.p-12{padding:3.0rem}.px-12{padding-inline:3.0rem}.py-12{padding-block:3.0rem}
+.m-12{margin:3.0rem}.mx-12{margin-inline:3.0rem}.my-12{margin-block:3.0rem}
+.p-14{padding:3.5rem}.px-14{padding-inline:3.5rem}.py-14{padding-block:3.5rem}
+.m-14{margin:3.5rem}.mx-14{margin-inline:3.5rem}.my-14{margin-block:3.5rem}
+.p-16{padding:4.0rem}.px-16{padding-inline:4.0rem}.py-16{padding-block:4.0rem}
+.m-16{margin:4.0rem}.mx-16{margin-inline:4.0rem}.my-16{margin-block:4.0rem}
+.p-20{padding:5.0rem}.px-20{padding-inline:5.0rem}.py-20{padding-block:5.0rem}
+.m-20{margin:5.0rem}.mx-20{margin-inline:5.0rem}.my-20{margin-block:5.0rem}
+.p-24{padding:6.0rem}.px-24{padding-inline:6.0rem}.py-24{padding-block:6.0rem}
+.m-24{margin:6.0rem}.mx-24{margin-inline:6.0rem}.my-24{margin-block:6.0rem}
+.p-28{padding:7.0rem}.px-28{padding-inline:7.0rem}.py-28{padding-block:7.0rem}
+.m-28{margin:7.0rem}.mx-28{margin-inline:7.0rem}.my-28{margin-block:7.0rem}
+.p-32{padding:8.0rem}.px-32{padding-inline:8.0rem}.py-32{padding-block:8.0rem}
+.m-32{margin:8.0rem}.mx-32{margin-inline:8.0rem}.my-32{margin-block:8.0rem}
+.p-36{padding:9.0rem}.px-36{padding-inline:9.0rem}.py-36{padding-block:9.0rem}
+.m-36{margin:9.0rem}.mx-36{margin-inline:9.0rem}.my-36{margin-block:9.0rem}
+.p-40{padding:10.0rem}.px-40{padding-inline:10.0rem}.py-40{padding-block:10.0rem}
+.m-40{margin:10.0rem}.mx-40{margin-inline:10.0rem}.my-40{margin-block:10.0rem}
+.p-48{padding:12.0rem}.px-48{padding-inline:12.0rem}.py-48{padding-block:12.0rem}
+.m-48{margin:12.0rem}.mx-48{margin-inline:12.0rem}.my-48{margin-block:12.0rem}
+.p-56{padding:14.0rem}.px-56{padding-inline:14.0rem}.py-56{padding-block:14.0rem}
+.m-56{margin:14.0rem}.mx-56{margin-inline:14.0rem}.my-56{margin-block:14.0rem}
+.p-64{padding:16.0rem}.px-64{padding-inline:16.0rem}.py-64{padding-block:16.0rem}
+.m-64{margin:16.0rem}.mx-64{margin-inline:16.0rem}.my-64{margin-block:16.0rem}
+.p-72{padding:18.0rem}.px-72{padding-inline:18.0rem}.py-72{padding-block:18.0rem}
+.m-72{margin:18.0rem}.mx-72{margin-inline:18.0rem}.my-72{margin-block:18.0rem}
+.p-80{padding:20.0rem}.px-80{padding-inline:20.0rem}.py-80{padding-block:20.0rem}
+.m-80{margin:20.0rem}.mx-80{margin-inline:20.0rem}.my-80{margin-block:20.0rem}
+.p-96{padding:24.0rem}.px-96{padding-inline:24.0rem}.py-96{padding-block:24.0rem}
+.m-96{margin:24.0rem}.mx-96{margin-inline:24.0rem}.my-96{margin-block:24.0rem}
+.p-112{padding:28.0rem}.px-112{padding-inline:28.0rem}.py-112{padding-block:28.0rem}
+.m-112{margin:28.0rem}.mx-112{margin-inline:28.0rem}.my-112{margin-block:28.0rem}
+.p-128{padding:32.0rem}.px-128{padding-inline:32.0rem}.py-128{padding-block:32.0rem}
+.m-128{margin:32.0rem}.mx-128{margin-inline:32.0rem}.my-128{margin-block:32.0rem}
+.p-160{padding:40.0rem}.px-160{padding-inline:40.0rem}.py-160{padding-block:40.0rem}
+.m-160{margin:40.0rem}.mx-160{margin-inline:40.0rem}.my-160{margin-block:40.0rem}
+.col-1{grid-column:span 1}.order-1{order:1}
+.col-2{grid-column:span 2}.order-2{order:2}
+.col-3{grid-column:span 3}.order-3{order:3}
+.col-4{grid-column:span 4}.order-4{order:4}
+.col-5{grid-column:span 5}.order-5{order:5}
+.col-6{grid-column:span 6}.order-6{order:6}
+.col-7{grid-column:span 7}.order-7{order:7}
+.col-8{grid-column:span 8}.order-8{order:8}
+.col-9{grid-column:span 9}.order-9{order:9}
+.col-10{grid-column:span 10}.order-10{order:10}
+.col-11{grid-column:span 11}.order-11{order:11}
+.col-12{grid-column:span 12}.order-12{order:12}
+.w-25{width:25%}.h-25{height:25%}.min-w-25{min-width:25%}
+.w-33{width:33%}.h-33{height:33%}.min-w-33{min-width:33%}
+.w-50{width:50%}.h-50{height:50%}.min-w-50{min-width:50%}
+.w-66{width:66%}.h-66{height:66%}.min-w-66{min-width:66%}
+.w-75{width:75%}.h-75{height:75%}.min-w-75{min-width:75%}
+.w-100{width:100%}.h-100{height:100%}.min-w-100{min-width:100%}
+.rounded-0{border-radius:0px}
+.rounded-4{border-radius:4px}
+.rounded-6{border-radius:6px}
+.rounded-8{border-radius:8px}
+.rounded-10{border-radius:10px}
+.rounded-12{border-radius:12px}
+.rounded-16{border-radius:16px}
+.rounded-20{border-radius:20px}
+.rounded-24{border-radius:24px}
+.rounded-32{border-radius:32px}
+.rounded-999{border-radius:9999px}
+.shadow-1{box-shadow:0 0.5px 1px rgba(0,0,0,.15)}
+.shadow-2{box-shadow:0 1.0px 2px rgba(0,0,0,.15)}
+.shadow-3{box-shadow:0 1.5px 3px rgba(0,0,0,.15)}
+.shadow-4{box-shadow:0 2.0px 4px rgba(0,0,0,.15)}
+.shadow-5{box-shadow:0 2.5px 5px rgba(0,0,0,.15)}
+.shadow-6{box-shadow:0 3.0px 6px rgba(0,0,0,.15)}
+.shadow-7{box-shadow:0 3.5px 7px rgba(0,0,0,.15)}
+.shadow-8{box-shadow:0 4.0px 8px rgba(0,0,0,.15)}
+.shadow-9{box-shadow:0 4.5px 9px rgba(0,0,0,.15)}
+.shadow-10{box-shadow:0 5.0px 10px rgba(0,0,0,.15)}
+.shadow-11{box-shadow:0 5.5px 11px rgba(0,0,0,.15)}
+.shadow-12{box-shadow:0 6.0px 12px rgba(0,0,0,.15)}
+.shadow-13{box-shadow:0 6.5px 13px rgba(0,0,0,.15)}
+.shadow-14{box-shadow:0 7.0px 14px rgba(0,0,0,.15)}
+.shadow-15{box-shadow:0 7.5px 15px rgba(0,0,0,.15)}
+.shadow-16{box-shadow:0 8.0px 16px rgba(0,0,0,.15)}
+.shadow-17{box-shadow:0 8.5px 17px rgba(0,0,0,.15)}
+.shadow-18{box-shadow:0 9.0px 18px rgba(0,0,0,.15)}
+.shadow-19{box-shadow:0 9.5px 19px rgba(0,0,0,.15)}
+.shadow-20{box-shadow:0 10.0px 20px rgba(0,0,0,.15)}
+.shadow-21{box-shadow:0 10.5px 21px rgba(0,0,0,.15)}
+.shadow-22{box-shadow:0 11.0px 22px rgba(0,0,0,.15)}
+.shadow-23{box-shadow:0 11.5px 23px rgba(0,0,0,.15)}
+.fs-12{font-size:12px}.lh-12{line-height:0.75}
+.fs-14{font-size:14px}.lh-14{line-height:0.88}
+.fs-16{font-size:16px}.lh-16{line-height:1.00}
+.fs-18{font-size:18px}.lh-18{line-height:1.12}
+.fs-20{font-size:20px}.lh-20{line-height:1.25}
+.fs-22{font-size:22px}.lh-22{line-height:1.38}
+.fs-24{font-size:24px}.lh-24{line-height:1.50}
+.fs-28{font-size:28px}.lh-28{line-height:1.75}
+.fs-32{font-size:32px}.lh-32{line-height:2.00}
+.fs-40{font-size:40px}.lh-40{line-height:2.50}
+.fs-48{font-size:48px}.lh-48{line-height:3.00}
+.fs-56{font-size:56px}.lh-56{line-height:3.50}
+.fw-100{font-weight:100}
+.fw-200{font-weight:200}
+.fw-300{font-weight:300}
+.fw-400{font-weight:400}
+.fw-500{font-weight:500}
+.fw-600{font-weight:600}
+.fw-700{font-weight:700}
+.fw-800{font-weight:800}
+.flex-start{display:flex;justify-content:start;align-items:center}
+.flex-center{display:flex;justify-content:center;align-items:center}
+.flex-end{display:flex;justify-content:end;align-items:center}
+.flex-space-between{display:flex;justify-content:space-between;align-items:center}
+.flex-space-around{display:flex;justify-content:space-around;align-items:center}
+.flex-space-evenly{display:flex;justify-content:space-evenly;align-items:center}
+.pos-static{position:static}
+.pos-relative{position:relative}
+.pos-absolute{position:absolute}
+.pos-fixed{position:fixed}
+.pos-sticky{position:sticky}
+.cursor-pointer{cursor:pointer}
+.cursor-default{cursor:default}
+.cursor-text{cursor:text}
+.cursor-move{cursor:move}
+.cursor-grab{cursor:grab}
+.cursor-not-allowed{cursor:not-allowed}
+
+.alert{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface),#000 3%)}
+.alert-success{border-color:color-mix(in srgb,var(--success) 45%, var(--border));background:color-mix(in srgb,var(--success) 10%, transparent)}
+.alert-danger{border-color:color-mix(in srgb,var(--danger) 45%, var(--border));background:color-mix(in srgb,var(--danger) 10%, transparent)}
+.alert-warning{border-color:color-mix(in srgb,var(--warning) 45%, var(--border));background:color-mix(in srgb,var(--warning) 10%, transparent)}
+.progress{height:10px;border-radius:999px;background:color-mix(in srgb,var(--surface),#000 6%);overflow:hidden;border:1px solid var(--border)}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-600))}
+.skeleton{background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.08),rgba(255,255,255,.04));animation:sweep 1.2s linear infinite;background-size:200% 100%;border-radius:12px}
+@keyframes sweep{from{background-position:200% 0}to{background-position:-200% 0}}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.5);z-index:80}.modal.open{display:grid}
+.modal .box{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:min(92vw,560px);padding:16px;box-shadow:var(--shadow)}
+.accordion .item{border:1px solid var(--border);border-radius:12px;background:var(--card);overflow:hidden}
+.accordion summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none}
+.accordion .content{padding:12px 14px;border-top:1px dashed var(--border)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border)}
+.tabs a{padding:.6rem .9rem;border-radius:999px}
+.tabs a.active{background:color-mix(in srgb,var(--primary) 18%, transparent);border:1px solid color-mix(in srgb,var(--primary) 28%, var(--border))}
+.tab-panel[hidden]{display:none}
+.breadcrumbs{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:.35rem .7rem;border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface),#000 4%)}
+pre,code,kbd{font-family:ui-monospace,Consolas,monospace}
+pre{background:color-mix(in srgb,var(--surface),#000 5%);padding:12px;border-radius:12px;border:1px solid var(--border);overflow:auto}
+kbd{border:1px solid var(--border);border-bottom-width:3px;padding:.1rem .35rem;border-radius:6px;background:color-mix(in srgb,var(--surface),#000 4%)}
+
+.bg-primary-1{background:color-mix(in srgb,var(--primary) 1%, transparent)}
+.text-primary-1{color:color-mix(in srgb,var(--primary) 1%, var(--text))}
+.bd-primary-1{border-color:color-mix(in srgb,var(--primary) 1%, var(--border))}
+.bg-accent-1{background:color-mix(in srgb,var(--accent) 1%, transparent)}
+.text-accent-1{color:color-mix(in srgb,var(--accent) 1%, var(--text))}
+.bd-accent-1{border-color:color-mix(in srgb,var(--accent) 1%, var(--border))}
+.bg-warning-1{background:color-mix(in srgb,var(--warning) 1%, transparent)}
+.text-warning-1{color:color-mix(in srgb,var(--warning) 1%, var(--text))}
+.bd-warning-1{border-color:color-mix(in srgb,var(--warning) 1%, var(--border))}
+.bg-danger-1{background:color-mix(in srgb,var(--danger) 1%, transparent)}
+.text-danger-1{color:color-mix(in srgb,var(--danger) 1%, var(--text))}
+.bd-danger-1{border-color:color-mix(in srgb,var(--danger) 1%, var(--border))}
+.bg-success-1{background:color-mix(in srgb,var(--success) 1%, transparent)}
+.text-success-1{color:color-mix(in srgb,var(--success) 1%, var(--text))}
+.bd-success-1{border-color:color-mix(in srgb,var(--success) 1%, var(--border))}
+.bg-muted-1{background:color-mix(in srgb,var(--muted) 1%, transparent)}
+.text-muted-1{color:color-mix(in srgb,var(--muted) 1%, var(--text))}
+.bd-muted-1{border-color:color-mix(in srgb,var(--muted) 1%, var(--border))}
+.bg-text-1{background:color-mix(in srgb,var(--text) 1%, transparent)}
+.text-text-1{color:color-mix(in srgb,var(--text) 1%, var(--text))}
+.bd-text-1{border-color:color-mix(in srgb,var(--text) 1%, var(--border))}
+.bg-surface-1{background:color-mix(in srgb,var(--surface) 1%, transparent)}
+.text-surface-1{color:color-mix(in srgb,var(--surface) 1%, var(--text))}
+.bd-surface-1{border-color:color-mix(in srgb,var(--surface) 1%, var(--border))}
+.bg-card-1{background:color-mix(in srgb,var(--card) 1%, transparent)}
+.text-card-1{color:color-mix(in srgb,var(--card) 1%, var(--text))}
+.bd-card-1{border-color:color-mix(in srgb,var(--card) 1%, var(--border))}
+.bg-border-1{background:color-mix(in srgb,var(--border) 1%, transparent)}
+.text-border-1{color:color-mix(in srgb,var(--border) 1%, var(--text))}
+.bd-border-1{border-color:color-mix(in srgb,var(--border) 1%, var(--border))}
+.bg-primary-2{background:color-mix(in srgb,var(--primary) 2%, transparent)}
+.text-primary-2{color:color-mix(in srgb,var(--primary) 2%, var(--text))}
+.bd-primary-2{border-color:color-mix(in srgb,var(--primary) 2%, var(--border))}
+.bg-accent-2{background:color-mix(in srgb,var(--accent) 2%, transparent)}
+.text-accent-2{color:color-mix(in srgb,var(--accent) 2%, var(--text))}
+.bd-accent-2{border-color:color-mix(in srgb,var(--accent) 2%, var(--border))}
+.bg-warning-2{background:color-mix(in srgb,var(--warning) 2%, transparent)}
+.text-warning-2{color:color-mix(in srgb,var(--warning) 2%, var(--text))}
+.bd-warning-2{border-color:color-mix(in srgb,var(--warning) 2%, var(--border))}
+.bg-danger-2{background:color-mix(in srgb,var(--danger) 2%, transparent)}
+.text-danger-2{color:color-mix(in srgb,var(--danger) 2%, var(--text))}
+.bd-danger-2{border-color:color-mix(in srgb,var(--danger) 2%, var(--border))}
+.bg-success-2{background:color-mix(in srgb,var(--success) 2%, transparent)}
+.text-success-2{color:color-mix(in srgb,var(--success) 2%, var(--text))}
+.bd-success-2{border-color:color-mix(in srgb,var(--success) 2%, var(--border))}
+.bg-muted-2{background:color-mix(in srgb,var(--muted) 2%, transparent)}
+.text-muted-2{color:color-mix(in srgb,var(--muted) 2%, var(--text))}
+.bd-muted-2{border-color:color-mix(in srgb,var(--muted) 2%, var(--border))}
+.bg-text-2{background:color-mix(in srgb,var(--text) 2%, transparent)}
+.text-text-2{color:color-mix(in srgb,var(--text) 2%, var(--text))}
+.bd-text-2{border-color:color-mix(in srgb,var(--text) 2%, var(--border))}
+.bg-surface-2{background:color-mix(in srgb,var(--surface) 2%, transparent)}
+.text-surface-2{color:color-mix(in srgb,var(--surface) 2%, var(--text))}
+.bd-surface-2{border-color:color-mix(in srgb,var(--surface) 2%, var(--border))}
+.bg-card-2{background:color-mix(in srgb,var(--card) 2%, transparent)}
+.text-card-2{color:color-mix(in srgb,var(--card) 2%, var(--text))}
+.bd-card-2{border-color:color-mix(in srgb,var(--card) 2%, var(--border))}
+.bg-border-2{background:color-mix(in srgb,var(--border) 2%, transparent)}
+.text-border-2{color:color-mix(in srgb,var(--border) 2%, var(--text))}
+.bd-border-2{border-color:color-mix(in srgb,var(--border) 2%, var(--border))}
+.bg-primary-3{background:color-mix(in srgb,var(--primary) 3%, transparent)}
+.text-primary-3{color:color-mix(in srgb,var(--primary) 3%, var(--text))}
+.bd-primary-3{border-color:color-mix(in srgb,var(--primary) 3%, var(--border))}
+.bg-accent-3{background:color-mix(in srgb,var(--accent) 3%, transparent)}
+.text-accent-3{color:color-mix(in srgb,var(--accent) 3%, var(--text))}
+.bd-accent-3{border-color:color-mix(in srgb,var(--accent) 3%, var(--border))}
+.bg-warning-3{background:color-mix(in srgb,var(--warning) 3%, transparent)}
+.text-warning-3{color:color-mix(in srgb,var(--warning) 3%, var(--text))}
+.bd-warning-3{border-color:color-mix(in srgb,var(--warning) 3%, var(--border))}
+.bg-danger-3{background:color-mix(in srgb,var(--danger) 3%, transparent)}
+.text-danger-3{color:color-mix(in srgb,var(--danger) 3%, var(--text))}
+.bd-danger-3{border-color:color-mix(in srgb,var(--danger) 3%, var(--border))}
+.bg-success-3{background:color-mix(in srgb,var(--success) 3%, transparent)}
+.text-success-3{color:color-mix(in srgb,var(--success) 3%, var(--text))}
+.bd-success-3{border-color:color-mix(in srgb,var(--success) 3%, var(--border))}
+.bg-muted-3{background:color-mix(in srgb,var(--muted) 3%, transparent)}
+.text-muted-3{color:color-mix(in srgb,var(--muted) 3%, var(--text))}
+.bd-muted-3{border-color:color-mix(in srgb,var(--muted) 3%, var(--border))}
+.bg-text-3{background:color-mix(in srgb,var(--text) 3%, transparent)}
+.text-text-3{color:color-mix(in srgb,var(--text) 3%, var(--text))}
+.bd-text-3{border-color:color-mix(in srgb,var(--text) 3%, var(--border))}
+.bg-surface-3{background:color-mix(in srgb,var(--surface) 3%, transparent)}
+.text-surface-3{color:color-mix(in srgb,var(--surface) 3%, var(--text))}
+.bd-surface-3{border-color:color-mix(in srgb,var(--surface) 3%, var(--border))}
+.bg-card-3{background:color-mix(in srgb,var(--card) 3%, transparent)}
+.text-card-3{color:color-mix(in srgb,var(--card) 3%, var(--text))}
+.bd-card-3{border-color:color-mix(in srgb,var(--card) 3%, var(--border))}
+.bg-border-3{background:color-mix(in srgb,var(--border) 3%, transparent)}
+.text-border-3{color:color-mix(in srgb,var(--border) 3%, var(--text))}
+.bd-border-3{border-color:color-mix(in srgb,var(--border) 3%, var(--border))}
+.bg-primary-4{background:color-mix(in srgb,var(--primary) 4%, transparent)}
+.text-primary-4{color:color-mix(in srgb,var(--primary) 4%, var(--text))}
+.bd-primary-4{border-color:color-mix(in srgb,var(--primary) 4%, var(--border))}
+.bg-accent-4{background:color-mix(in srgb,var(--accent) 4%, transparent)}
+.text-accent-4{color:color-mix(in srgb,var(--accent) 4%, var(--text))}
+.bd-accent-4{border-color:color-mix(in srgb,var(--accent) 4%, var(--border))}
+.bg-warning-4{background:color-mix(in srgb,var(--warning) 4%, transparent)}
+.text-warning-4{color:color-mix(in srgb,var(--warning) 4%, var(--text))}
+.bd-warning-4{border-color:color-mix(in srgb,var(--warning) 4%, var(--border))}
+.bg-danger-4{background:color-mix(in srgb,var(--danger) 4%, transparent)}
+.text-danger-4{color:color-mix(in srgb,var(--danger) 4%, var(--text))}
+.bd-danger-4{border-color:color-mix(in srgb,var(--danger) 4%, var(--border))}
+.bg-success-4{background:color-mix(in srgb,var(--success) 4%, transparent)}
+.text-success-4{color:color-mix(in srgb,var(--success) 4%, var(--text))}
+.bd-success-4{border-color:color-mix(in srgb,var(--success) 4%, var(--border))}
+.bg-muted-4{background:color-mix(in srgb,var(--muted) 4%, transparent)}
+.text-muted-4{color:color-mix(in srgb,var(--muted) 4%, var(--text))}
+.bd-muted-4{border-color:color-mix(in srgb,var(--muted) 4%, var(--border))}
+.bg-text-4{background:color-mix(in srgb,var(--text) 4%, transparent)}
+.text-text-4{color:color-mix(in srgb,var(--text) 4%, var(--text))}
+.bd-text-4{border-color:color-mix(in srgb,var(--text) 4%, var(--border))}
+.bg-surface-4{background:color-mix(in srgb,var(--surface) 4%, transparent)}
+.text-surface-4{color:color-mix(in srgb,var(--surface) 4%, var(--text))}
+.bd-surface-4{border-color:color-mix(in srgb,var(--surface) 4%, var(--border))}
+.bg-card-4{background:color-mix(in srgb,var(--card) 4%, transparent)}
+.text-card-4{color:color-mix(in srgb,var(--card) 4%, var(--text))}
+.bd-card-4{border-color:color-mix(in srgb,var(--card) 4%, var(--border))}
+.bg-border-4{background:color-mix(in srgb,var(--border) 4%, transparent)}
+.text-border-4{color:color-mix(in srgb,var(--border) 4%, var(--text))}
+.bd-border-4{border-color:color-mix(in srgb,var(--border) 4%, var(--border))}
+.bg-primary-5{background:color-mix(in srgb,var(--primary) 5%, transparent)}
+.text-primary-5{color:color-mix(in srgb,var(--primary) 5%, var(--text))}
+.bd-primary-5{border-color:color-mix(in srgb,var(--primary) 5%, var(--border))}
+.bg-accent-5{background:color-mix(in srgb,var(--accent) 5%, transparent)}
+.text-accent-5{color:color-mix(in srgb,var(--accent) 5%, var(--text))}
+.bd-accent-5{border-color:color-mix(in srgb,var(--accent) 5%, var(--border))}
+.bg-warning-5{background:color-mix(in srgb,var(--warning) 5%, transparent)}
+.text-warning-5{color:color-mix(in srgb,var(--warning) 5%, var(--text))}
+.bd-warning-5{border-color:color-mix(in srgb,var(--warning) 5%, var(--border))}
+.bg-danger-5{background:color-mix(in srgb,var(--danger) 5%, transparent)}
+.text-danger-5{color:color-mix(in srgb,var(--danger) 5%, var(--text))}
+.bd-danger-5{border-color:color-mix(in srgb,var(--danger) 5%, var(--border))}
+.bg-success-5{background:color-mix(in srgb,var(--success) 5%, transparent)}
+.text-success-5{color:color-mix(in srgb,var(--success) 5%, var(--text))}
+.bd-success-5{border-color:color-mix(in srgb,var(--success) 5%, var(--border))}
+.bg-muted-5{background:color-mix(in srgb,var(--muted) 5%, transparent)}
+.text-muted-5{color:color-mix(in srgb,var(--muted) 5%, var(--text))}
+.bd-muted-5{border-color:color-mix(in srgb,var(--muted) 5%, var(--border))}
+.bg-text-5{background:color-mix(in srgb,var(--text) 5%, transparent)}
+.text-text-5{color:color-mix(in srgb,var(--text) 5%, var(--text))}
+.bd-text-5{border-color:color-mix(in srgb,var(--text) 5%, var(--border))}
+.bg-surface-5{background:color-mix(in srgb,var(--surface) 5%, transparent)}
+.text-surface-5{color:color-mix(in srgb,var(--surface) 5%, var(--text))}
+.bd-surface-5{border-color:color-mix(in srgb,var(--surface) 5%, var(--border))}
+.bg-card-5{background:color-mix(in srgb,var(--card) 5%, transparent)}
+.text-card-5{color:color-mix(in srgb,var(--card) 5%, var(--text))}
+.bd-card-5{border-color:color-mix(in srgb,var(--card) 5%, var(--border))}
+.bg-border-5{background:color-mix(in srgb,var(--border) 5%, transparent)}
+.text-border-5{color:color-mix(in srgb,var(--border) 5%, var(--text))}
+.bd-border-5{border-color:color-mix(in srgb,var(--border) 5%, var(--border))}
+.bg-primary-6{background:color-mix(in srgb,var(--primary) 6%, transparent)}
+.text-primary-6{color:color-mix(in srgb,var(--primary) 6%, var(--text))}
+.bd-primary-6{border-color:color-mix(in srgb,var(--primary) 6%, var(--border))}
+.bg-accent-6{background:color-mix(in srgb,var(--accent) 6%, transparent)}
+.text-accent-6{color:color-mix(in srgb,var(--accent) 6%, var(--text))}
+.bd-accent-6{border-color:color-mix(in srgb,var(--accent) 6%, var(--border))}
+.bg-warning-6{background:color-mix(in srgb,var(--warning) 6%, transparent)}
+.text-warning-6{color:color-mix(in srgb,var(--warning) 6%, var(--text))}
+.bd-warning-6{border-color:color-mix(in srgb,var(--warning) 6%, var(--border))}
+.bg-danger-6{background:color-mix(in srgb,var(--danger) 6%, transparent)}
+.text-danger-6{color:color-mix(in srgb,var(--danger) 6%, var(--text))}
+.bd-danger-6{border-color:color-mix(in srgb,var(--danger) 6%, var(--border))}
+.bg-success-6{background:color-mix(in srgb,var(--success) 6%, transparent)}
+.text-success-6{color:color-mix(in srgb,var(--success) 6%, var(--text))}
+.bd-success-6{border-color:color-mix(in srgb,var(--success) 6%, var(--border))}
+.bg-muted-6{background:color-mix(in srgb,var(--muted) 6%, transparent)}
+.text-muted-6{color:color-mix(in srgb,var(--muted) 6%, var(--text))}
+.bd-muted-6{border-color:color-mix(in srgb,var(--muted) 6%, var(--border))}
+.bg-text-6{background:color-mix(in srgb,var(--text) 6%, transparent)}
+.text-text-6{color:color-mix(in srgb,var(--text) 6%, var(--text))}
+.bd-text-6{border-color:color-mix(in srgb,var(--text) 6%, var(--border))}
+.bg-surface-6{background:color-mix(in srgb,var(--surface) 6%, transparent)}
+.text-surface-6{color:color-mix(in srgb,var(--surface) 6%, var(--text))}
+.bd-surface-6{border-color:color-mix(in srgb,var(--surface) 6%, var(--border))}
+.bg-card-6{background:color-mix(in srgb,var(--card) 6%, transparent)}
+.text-card-6{color:color-mix(in srgb,var(--card) 6%, var(--text))}
+.bd-card-6{border-color:color-mix(in srgb,var(--card) 6%, var(--border))}
+.bg-border-6{background:color-mix(in srgb,var(--border) 6%, transparent)}
+.text-border-6{color:color-mix(in srgb,var(--border) 6%, var(--text))}
+.bd-border-6{border-color:color-mix(in srgb,var(--border) 6%, var(--border))}
+.bg-primary-7{background:color-mix(in srgb,var(--primary) 7%, transparent)}
+.text-primary-7{color:color-mix(in srgb,var(--primary) 7%, var(--text))}
+.bd-primary-7{border-color:color-mix(in srgb,var(--primary) 7%, var(--border))}
+.bg-accent-7{background:color-mix(in srgb,var(--accent) 7%, transparent)}
+.text-accent-7{color:color-mix(in srgb,var(--accent) 7%, var(--text))}
+.bd-accent-7{border-color:color-mix(in srgb,var(--accent) 7%, var(--border))}
+.bg-warning-7{background:color-mix(in srgb,var(--warning) 7%, transparent)}
+.text-warning-7{color:color-mix(in srgb,var(--warning) 7%, var(--text))}
+.bd-warning-7{border-color:color-mix(in srgb,var(--warning) 7%, var(--border))}
+.bg-danger-7{background:color-mix(in srgb,var(--danger) 7%, transparent)}
+.text-danger-7{color:color-mix(in srgb,var(--danger) 7%, var(--text))}
+.bd-danger-7{border-color:color-mix(in srgb,var(--danger) 7%, var(--border))}
+.bg-success-7{background:color-mix(in srgb,var(--success) 7%, transparent)}
+.text-success-7{color:color-mix(in srgb,var(--success) 7%, var(--text))}
+.bd-success-7{border-color:color-mix(in srgb,var(--success) 7%, var(--border))}
+.bg-muted-7{background:color-mix(in srgb,var(--muted) 7%, transparent)}
+.text-muted-7{color:color-mix(in srgb,var(--muted) 7%, var(--text))}
+.bd-muted-7{border-color:color-mix(in srgb,var(--muted) 7%, var(--border))}
+.bg-text-7{background:color-mix(in srgb,var(--text) 7%, transparent)}
+.text-text-7{color:color-mix(in srgb,var(--text) 7%, var(--text))}
+.bd-text-7{border-color:color-mix(in srgb,var(--text) 7%, var(--border))}
+.bg-surface-7{background:color-mix(in srgb,var(--surface) 7%, transparent)}
+.text-surface-7{color:color-mix(in srgb,var(--surface) 7%, var(--text))}
+.bd-surface-7{border-color:color-mix(in srgb,var(--surface) 7%, var(--border))}
+.bg-card-7{background:color-mix(in srgb,var(--card) 7%, transparent)}
+.text-card-7{color:color-mix(in srgb,var(--card) 7%, var(--text))}
+.bd-card-7{border-color:color-mix(in srgb,var(--card) 7%, var(--border))}
+.bg-border-7{background:color-mix(in srgb,var(--border) 7%, transparent)}
+.text-border-7{color:color-mix(in srgb,var(--border) 7%, var(--text))}
+.bd-border-7{border-color:color-mix(in srgb,var(--border) 7%, var(--border))}
+.bg-primary-8{background:color-mix(in srgb,var(--primary) 8%, transparent)}
+.text-primary-8{color:color-mix(in srgb,var(--primary) 8%, var(--text))}
+.bd-primary-8{border-color:color-mix(in srgb,var(--primary) 8%, var(--border))}
+.bg-accent-8{background:color-mix(in srgb,var(--accent) 8%, transparent)}
+.text-accent-8{color:color-mix(in srgb,var(--accent) 8%, var(--text))}
+.bd-accent-8{border-color:color-mix(in srgb,var(--accent) 8%, var(--border))}
+.bg-warning-8{background:color-mix(in srgb,var(--warning) 8%, transparent)}
+.text-warning-8{color:color-mix(in srgb,var(--warning) 8%, var(--text))}
+.bd-warning-8{border-color:color-mix(in srgb,var(--warning) 8%, var(--border))}
+.bg-danger-8{background:color-mix(in srgb,var(--danger) 8%, transparent)}
+.text-danger-8{color:color-mix(in srgb,var(--danger) 8%, var(--text))}
+.bd-danger-8{border-color:color-mix(in srgb,var(--danger) 8%, var(--border))}
+.bg-success-8{background:color-mix(in srgb,var(--success) 8%, transparent)}
+.text-success-8{color:color-mix(in srgb,var(--success) 8%, var(--text))}
+.bd-success-8{border-color:color-mix(in srgb,var(--success) 8%, var(--border))}
+.bg-muted-8{background:color-mix(in srgb,var(--muted) 8%, transparent)}
+.text-muted-8{color:color-mix(in srgb,var(--muted) 8%, var(--text))}
+.bd-muted-8{border-color:color-mix(in srgb,var(--muted) 8%, var(--border))}
+.bg-text-8{background:color-mix(in srgb,var(--text) 8%, transparent)}
+.text-text-8{color:color-mix(in srgb,var(--text) 8%, var(--text))}
+.bd-text-8{border-color:color-mix(in srgb,var(--text) 8%, var(--border))}
+.bg-surface-8{background:color-mix(in srgb,var(--surface) 8%, transparent)}
+.text-surface-8{color:color-mix(in srgb,var(--surface) 8%, var(--text))}
+.bd-surface-8{border-color:color-mix(in srgb,var(--surface) 8%, var(--border))}
+.bg-card-8{background:color-mix(in srgb,var(--card) 8%, transparent)}
+.text-card-8{color:color-mix(in srgb,var(--card) 8%, var(--text))}
+.bd-card-8{border-color:color-mix(in srgb,var(--card) 8%, var(--border))}
+.bg-border-8{background:color-mix(in srgb,var(--border) 8%, transparent)}
+.text-border-8{color:color-mix(in srgb,var(--border) 8%, var(--text))}
+.bd-border-8{border-color:color-mix(in srgb,var(--border) 8%, var(--border))}
+.bg-primary-9{background:color-mix(in srgb,var(--primary) 9%, transparent)}
+.text-primary-9{color:color-mix(in srgb,var(--primary) 9%, var(--text))}
+.bd-primary-9{border-color:color-mix(in srgb,var(--primary) 9%, var(--border))}
+.bg-accent-9{background:color-mix(in srgb,var(--accent) 9%, transparent)}
+.text-accent-9{color:color-mix(in srgb,var(--accent) 9%, var(--text))}
+.bd-accent-9{border-color:color-mix(in srgb,var(--accent) 9%, var(--border))}
+.bg-warning-9{background:color-mix(in srgb,var(--warning) 9%, transparent)}
+.text-warning-9{color:color-mix(in srgb,var(--warning) 9%, var(--text))}
+.bd-warning-9{border-color:color-mix(in srgb,var(--warning) 9%, var(--border))}
+.bg-danger-9{background:color-mix(in srgb,var(--danger) 9%, transparent)}
+.text-danger-9{color:color-mix(in srgb,var(--danger) 9%, var(--text))}
+.bd-danger-9{border-color:color-mix(in srgb,var(--danger) 9%, var(--border))}
+.bg-success-9{background:color-mix(in srgb,var(--success) 9%, transparent)}
+.text-success-9{color:color-mix(in srgb,var(--success) 9%, var(--text))}
+.bd-success-9{border-color:color-mix(in srgb,var(--success) 9%, var(--border))}
+.bg-muted-9{background:color-mix(in srgb,var(--muted) 9%, transparent)}
+.text-muted-9{color:color-mix(in srgb,var(--muted) 9%, var(--text))}
+.bd-muted-9{border-color:color-mix(in srgb,var(--muted) 9%, var(--border))}
+.bg-text-9{background:color-mix(in srgb,var(--text) 9%, transparent)}
+.text-text-9{color:color-mix(in srgb,var(--text) 9%, var(--text))}
+.bd-text-9{border-color:color-mix(in srgb,var(--text) 9%, var(--border))}
+.bg-surface-9{background:color-mix(in srgb,var(--surface) 9%, transparent)}
+.text-surface-9{color:color-mix(in srgb,var(--surface) 9%, var(--text))}
+.bd-surface-9{border-color:color-mix(in srgb,var(--surface) 9%, var(--border))}
+.bg-card-9{background:color-mix(in srgb,var(--card) 9%, transparent)}
+.text-card-9{color:color-mix(in srgb,var(--card) 9%, var(--text))}
+.bd-card-9{border-color:color-mix(in srgb,var(--card) 9%, var(--border))}
+.bg-border-9{background:color-mix(in srgb,var(--border) 9%, transparent)}
+.text-border-9{color:color-mix(in srgb,var(--border) 9%, var(--text))}
+.bd-border-9{border-color:color-mix(in srgb,var(--border) 9%, var(--border))}
+.bg-primary-10{background:color-mix(in srgb,var(--primary) 10%, transparent)}
+.text-primary-10{color:color-mix(in srgb,var(--primary) 10%, var(--text))}
+.bd-primary-10{border-color:color-mix(in srgb,var(--primary) 10%, var(--border))}
+.bg-accent-10{background:color-mix(in srgb,var(--accent) 10%, transparent)}
+.text-accent-10{color:color-mix(in srgb,var(--accent) 10%, var(--text))}
+.bd-accent-10{border-color:color-mix(in srgb,var(--accent) 10%, var(--border))}
+.bg-warning-10{background:color-mix(in srgb,var(--warning) 10%, transparent)}
+.text-warning-10{color:color-mix(in srgb,var(--warning) 10%, var(--text))}
+.bd-warning-10{border-color:color-mix(in srgb,var(--warning) 10%, var(--border))}
+.bg-danger-10{background:color-mix(in srgb,var(--danger) 10%, transparent)}
+.text-danger-10{color:color-mix(in srgb,var(--danger) 10%, var(--text))}
+.bd-danger-10{border-color:color-mix(in srgb,var(--danger) 10%, var(--border))}
+.bg-success-10{background:color-mix(in srgb,var(--success) 10%, transparent)}
+.text-success-10{color:color-mix(in srgb,var(--success) 10%, var(--text))}
+.bd-success-10{border-color:color-mix(in srgb,var(--success) 10%, var(--border))}
+.bg-muted-10{background:color-mix(in srgb,var(--muted) 10%, transparent)}
+.text-muted-10{color:color-mix(in srgb,var(--muted) 10%, var(--text))}
+.bd-muted-10{border-color:color-mix(in srgb,var(--muted) 10%, var(--border))}
+.bg-text-10{background:color-mix(in srgb,var(--text) 10%, transparent)}
+.text-text-10{color:color-mix(in srgb,var(--text) 10%, var(--text))}
+.bd-text-10{border-color:color-mix(in srgb,var(--text) 10%, var(--border))}
+.bg-surface-10{background:color-mix(in srgb,var(--surface) 10%, transparent)}
+.text-surface-10{color:color-mix(in srgb,var(--surface) 10%, var(--text))}
+.bd-surface-10{border-color:color-mix(in srgb,var(--surface) 10%, var(--border))}
+.bg-card-10{background:color-mix(in srgb,var(--card) 10%, transparent)}
+.text-card-10{color:color-mix(in srgb,var(--card) 10%, var(--text))}
+.bd-card-10{border-color:color-mix(in srgb,var(--card) 10%, var(--border))}
+.bg-border-10{background:color-mix(in srgb,var(--border) 10%, transparent)}
+.text-border-10{color:color-mix(in srgb,var(--border) 10%, var(--text))}
+.bd-border-10{border-color:color-mix(in srgb,var(--border) 10%, var(--border))}
+.bg-primary-11{background:color-mix(in srgb,var(--primary) 11%, transparent)}
+.text-primary-11{color:color-mix(in srgb,var(--primary) 11%, var(--text))}
+.bd-primary-11{border-color:color-mix(in srgb,var(--primary) 11%, var(--border))}
+.bg-accent-11{background:color-mix(in srgb,var(--accent) 11%, transparent)}
+.text-accent-11{color:color-mix(in srgb,var(--accent) 11%, var(--text))}
+.bd-accent-11{border-color:color-mix(in srgb,var(--accent) 11%, var(--border))}
+.bg-warning-11{background:color-mix(in srgb,var(--warning) 11%, transparent)}
+.text-warning-11{color:color-mix(in srgb,var(--warning) 11%, var(--text))}
+.bd-warning-11{border-color:color-mix(in srgb,var(--warning) 11%, var(--border))}
+.bg-danger-11{background:color-mix(in srgb,var(--danger) 11%, transparent)}
+.text-danger-11{color:color-mix(in srgb,var(--danger) 11%, var(--text))}
+.bd-danger-11{border-color:color-mix(in srgb,var(--danger) 11%, var(--border))}
+.bg-success-11{background:color-mix(in srgb,var(--success) 11%, transparent)}
+.text-success-11{color:color-mix(in srgb,var(--success) 11%, var(--text))}
+.bd-success-11{border-color:color-mix(in srgb,var(--success) 11%, var(--border))}
+.bg-muted-11{background:color-mix(in srgb,var(--muted) 11%, transparent)}
+.text-muted-11{color:color-mix(in srgb,var(--muted) 11%, var(--text))}
+.bd-muted-11{border-color:color-mix(in srgb,var(--muted) 11%, var(--border))}
+.bg-text-11{background:color-mix(in srgb,var(--text) 11%, transparent)}
+.text-text-11{color:color-mix(in srgb,var(--text) 11%, var(--text))}
+.bd-text-11{border-color:color-mix(in srgb,var(--text) 11%, var(--border))}
+.bg-surface-11{background:color-mix(in srgb,var(--surface) 11%, transparent)}
+.text-surface-11{color:color-mix(in srgb,var(--surface) 11%, var(--text))}
+.bd-surface-11{border-color:color-mix(in srgb,var(--surface) 11%, var(--border))}
+.bg-card-11{background:color-mix(in srgb,var(--card) 11%, transparent)}
+.text-card-11{color:color-mix(in srgb,var(--card) 11%, var(--text))}
+.bd-card-11{border-color:color-mix(in srgb,var(--card) 11%, var(--border))}
+.bg-border-11{background:color-mix(in srgb,var(--border) 11%, transparent)}
+.text-border-11{color:color-mix(in srgb,var(--border) 11%, var(--text))}
+.bd-border-11{border-color:color-mix(in srgb,var(--border) 11%, var(--border))}
+.bg-primary-12{background:color-mix(in srgb,var(--primary) 12%, transparent)}
+.text-primary-12{color:color-mix(in srgb,var(--primary) 12%, var(--text))}
+.bd-primary-12{border-color:color-mix(in srgb,var(--primary) 12%, var(--border))}
+.bg-accent-12{background:color-mix(in srgb,var(--accent) 12%, transparent)}
+.text-accent-12{color:color-mix(in srgb,var(--accent) 12%, var(--text))}
+.bd-accent-12{border-color:color-mix(in srgb,var(--accent) 12%, var(--border))}
+.bg-warning-12{background:color-mix(in srgb,var(--warning) 12%, transparent)}
+.text-warning-12{color:color-mix(in srgb,var(--warning) 12%, var(--text))}
+.bd-warning-12{border-color:color-mix(in srgb,var(--warning) 12%, var(--border))}
+.bg-danger-12{background:color-mix(in srgb,var(--danger) 12%, transparent)}
+.text-danger-12{color:color-mix(in srgb,var(--danger) 12%, var(--text))}
+.bd-danger-12{border-color:color-mix(in srgb,var(--danger) 12%, var(--border))}
+.bg-success-12{background:color-mix(in srgb,var(--success) 12%, transparent)}
+.text-success-12{color:color-mix(in srgb,var(--success) 12%, var(--text))}
+.bd-success-12{border-color:color-mix(in srgb,var(--success) 12%, var(--border))}
+.bg-muted-12{background:color-mix(in srgb,var(--muted) 12%, transparent)}
+.text-muted-12{color:color-mix(in srgb,var(--muted) 12%, var(--text))}
+.bd-muted-12{border-color:color-mix(in srgb,var(--muted) 12%, var(--border))}
+.bg-text-12{background:color-mix(in srgb,var(--text) 12%, transparent)}
+.text-text-12{color:color-mix(in srgb,var(--text) 12%, var(--text))}
+.bd-text-12{border-color:color-mix(in srgb,var(--text) 12%, var(--border))}
+.bg-surface-12{background:color-mix(in srgb,var(--surface) 12%, transparent)}
+.text-surface-12{color:color-mix(in srgb,var(--surface) 12%, var(--text))}
+.bd-surface-12{border-color:color-mix(in srgb,var(--surface) 12%, var(--border))}
+.bg-card-12{background:color-mix(in srgb,var(--card) 12%, transparent)}
+.text-card-12{color:color-mix(in srgb,var(--card) 12%, var(--text))}
+.bd-card-12{border-color:color-mix(in srgb,var(--card) 12%, var(--border))}
+.bg-border-12{background:color-mix(in srgb,var(--border) 12%, transparent)}
+.text-border-12{color:color-mix(in srgb,var(--border) 12%, var(--text))}
+.bd-border-12{border-color:color-mix(in srgb,var(--border) 12%, var(--border))}
+.bg-primary-13{background:color-mix(in srgb,var(--primary) 13%, transparent)}
+.text-primary-13{color:color-mix(in srgb,var(--primary) 13%, var(--text))}
+.bd-primary-13{border-color:color-mix(in srgb,var(--primary) 13%, var(--border))}
+.bg-accent-13{background:color-mix(in srgb,var(--accent) 13%, transparent)}
+.text-accent-13{color:color-mix(in srgb,var(--accent) 13%, var(--text))}
+.bd-accent-13{border-color:color-mix(in srgb,var(--accent) 13%, var(--border))}
+.bg-warning-13{background:color-mix(in srgb,var(--warning) 13%, transparent)}
+.text-warning-13{color:color-mix(in srgb,var(--warning) 13%, var(--text))}
+.bd-warning-13{border-color:color-mix(in srgb,var(--warning) 13%, var(--border))}
+.bg-danger-13{background:color-mix(in srgb,var(--danger) 13%, transparent)}
+.text-danger-13{color:color-mix(in srgb,var(--danger) 13%, var(--text))}
+.bd-danger-13{border-color:color-mix(in srgb,var(--danger) 13%, var(--border))}
+.bg-success-13{background:color-mix(in srgb,var(--success) 13%, transparent)}
+.text-success-13{color:color-mix(in srgb,var(--success) 13%, var(--text))}
+.bd-success-13{border-color:color-mix(in srgb,var(--success) 13%, var(--border))}
+.bg-muted-13{background:color-mix(in srgb,var(--muted) 13%, transparent)}
+.text-muted-13{color:color-mix(in srgb,var(--muted) 13%, var(--text))}
+.bd-muted-13{border-color:color-mix(in srgb,var(--muted) 13%, var(--border))}
+.bg-text-13{background:color-mix(in srgb,var(--text) 13%, transparent)}
+.text-text-13{color:color-mix(in srgb,var(--text) 13%, var(--text))}
+.bd-text-13{border-color:color-mix(in srgb,var(--text) 13%, var(--border))}
+.bg-surface-13{background:color-mix(in srgb,var(--surface) 13%, transparent)}
+.text-surface-13{color:color-mix(in srgb,var(--surface) 13%, var(--text))}
+.bd-surface-13{border-color:color-mix(in srgb,var(--surface) 13%, var(--border))}
+.bg-card-13{background:color-mix(in srgb,var(--card) 13%, transparent)}
+.text-card-13{color:color-mix(in srgb,var(--card) 13%, var(--text))}
+.bd-card-13{border-color:color-mix(in srgb,var(--card) 13%, var(--border))}
+.bg-border-13{background:color-mix(in srgb,var(--border) 13%, transparent)}
+.text-border-13{color:color-mix(in srgb,var(--border) 13%, var(--text))}
+.bd-border-13{border-color:color-mix(in srgb,var(--border) 13%, var(--border))}
+.bg-primary-14{background:color-mix(in srgb,var(--primary) 14%, transparent)}
+.text-primary-14{color:color-mix(in srgb,var(--primary) 14%, var(--text))}
+.bd-primary-14{border-color:color-mix(in srgb,var(--primary) 14%, var(--border))}
+.bg-accent-14{background:color-mix(in srgb,var(--accent) 14%, transparent)}
+.text-accent-14{color:color-mix(in srgb,var(--accent) 14%, var(--text))}
+.bd-accent-14{border-color:color-mix(in srgb,var(--accent) 14%, var(--border))}
+.bg-warning-14{background:color-mix(in srgb,var(--warning) 14%, transparent)}
+.text-warning-14{color:color-mix(in srgb,var(--warning) 14%, var(--text))}
+.bd-warning-14{border-color:color-mix(in srgb,var(--warning) 14%, var(--border))}
+.bg-danger-14{background:color-mix(in srgb,var(--danger) 14%, transparent)}
+.text-danger-14{color:color-mix(in srgb,var(--danger) 14%, var(--text))}
+.bd-danger-14{border-color:color-mix(in srgb,var(--danger) 14%, var(--border))}
+.bg-success-14{background:color-mix(in srgb,var(--success) 14%, transparent)}
+.text-success-14{color:color-mix(in srgb,var(--success) 14%, var(--text))}
+.bd-success-14{border-color:color-mix(in srgb,var(--success) 14%, var(--border))}
+.bg-muted-14{background:color-mix(in srgb,var(--muted) 14%, transparent)}
+.text-muted-14{color:color-mix(in srgb,var(--muted) 14%, var(--text))}
+.bd-muted-14{border-color:color-mix(in srgb,var(--muted) 14%, var(--border))}
+.bg-text-14{background:color-mix(in srgb,var(--text) 14%, transparent)}
+.text-text-14{color:color-mix(in srgb,var(--text) 14%, var(--text))}
+.bd-text-14{border-color:color-mix(in srgb,var(--text) 14%, var(--border))}
+.bg-surface-14{background:color-mix(in srgb,var(--surface) 14%, transparent)}
+.text-surface-14{color:color-mix(in srgb,var(--surface) 14%, var(--text))}
+.bd-surface-14{border-color:color-mix(in srgb,var(--surface) 14%, var(--border))}
+.bg-card-14{background:color-mix(in srgb,var(--card) 14%, transparent)}
+.text-card-14{color:color-mix(in srgb,var(--card) 14%, var(--text))}
+.bd-card-14{border-color:color-mix(in srgb,var(--card) 14%, var(--border))}
+.bg-border-14{background:color-mix(in srgb,var(--border) 14%, transparent)}
+.text-border-14{color:color-mix(in srgb,var(--border) 14%, var(--text))}
+.bd-border-14{border-color:color-mix(in srgb,var(--border) 14%, var(--border))}
+.bg-primary-15{background:color-mix(in srgb,var(--primary) 15%, transparent)}
+.text-primary-15{color:color-mix(in srgb,var(--primary) 15%, var(--text))}
+.bd-primary-15{border-color:color-mix(in srgb,var(--primary) 15%, var(--border))}
+.bg-accent-15{background:color-mix(in srgb,var(--accent) 15%, transparent)}
+.text-accent-15{color:color-mix(in srgb,var(--accent) 15%, var(--text))}
+.bd-accent-15{border-color:color-mix(in srgb,var(--accent) 15%, var(--border))}
+.bg-warning-15{background:color-mix(in srgb,var(--warning) 15%, transparent)}
+.text-warning-15{color:color-mix(in srgb,var(--warning) 15%, var(--text))}
+.bd-warning-15{border-color:color-mix(in srgb,var(--warning) 15%, var(--border))}
+.bg-danger-15{background:color-mix(in srgb,var(--danger) 15%, transparent)}
+.text-danger-15{color:color-mix(in srgb,var(--danger) 15%, var(--text))}
+.bd-danger-15{border-color:color-mix(in srgb,var(--danger) 15%, var(--border))}
+.bg-success-15{background:color-mix(in srgb,var(--success) 15%, transparent)}
+.text-success-15{color:color-mix(in srgb,var(--success) 15%, var(--text))}
+.bd-success-15{border-color:color-mix(in srgb,var(--success) 15%, var(--border))}
+.bg-muted-15{background:color-mix(in srgb,var(--muted) 15%, transparent)}
+.text-muted-15{color:color-mix(in srgb,var(--muted) 15%, var(--text))}
+.bd-muted-15{border-color:color-mix(in srgb,var(--muted) 15%, var(--border))}
+.bg-text-15{background:color-mix(in srgb,var(--text) 15%, transparent)}
+.text-text-15{color:color-mix(in srgb,var(--text) 15%, var(--text))}
+.bd-text-15{border-color:color-mix(in srgb,var(--text) 15%, var(--border))}
+.bg-surface-15{background:color-mix(in srgb,var(--surface) 15%, transparent)}
+.text-surface-15{color:color-mix(in srgb,var(--surface) 15%, var(--text))}
+.bd-surface-15{border-color:color-mix(in srgb,var(--surface) 15%, var(--border))}
+.bg-card-15{background:color-mix(in srgb,var(--card) 15%, transparent)}
+.text-card-15{color:color-mix(in srgb,var(--card) 15%, var(--text))}
+.bd-card-15{border-color:color-mix(in srgb,var(--card) 15%, var(--border))}
+.bg-border-15{background:color-mix(in srgb,var(--border) 15%, transparent)}
+.text-border-15{color:color-mix(in srgb,var(--border) 15%, var(--text))}
+.bd-border-15{border-color:color-mix(in srgb,var(--border) 15%, var(--border))}
+.bg-primary-16{background:color-mix(in srgb,var(--primary) 16%, transparent)}
+.text-primary-16{color:color-mix(in srgb,var(--primary) 16%, var(--text))}
+.bd-primary-16{border-color:color-mix(in srgb,var(--primary) 16%, var(--border))}
+.bg-accent-16{background:color-mix(in srgb,var(--accent) 16%, transparent)}
+.text-accent-16{color:color-mix(in srgb,var(--accent) 16%, var(--text))}
+.bd-accent-16{border-color:color-mix(in srgb,var(--accent) 16%, var(--border))}
+.bg-warning-16{background:color-mix(in srgb,var(--warning) 16%, transparent)}
+.text-warning-16{color:color-mix(in srgb,var(--warning) 16%, var(--text))}
+.bd-warning-16{border-color:color-mix(in srgb,var(--warning) 16%, var(--border))}
+.bg-danger-16{background:color-mix(in srgb,var(--danger) 16%, transparent)}
+.text-danger-16{color:color-mix(in srgb,var(--danger) 16%, var(--text))}
+.bd-danger-16{border-color:color-mix(in srgb,var(--danger) 16%, var(--border))}
+.bg-success-16{background:color-mix(in srgb,var(--success) 16%, transparent)}
+.text-success-16{color:color-mix(in srgb,var(--success) 16%, var(--text))}
+.bd-success-16{border-color:color-mix(in srgb,var(--success) 16%, var(--border))}
+.bg-muted-16{background:color-mix(in srgb,var(--muted) 16%, transparent)}
+.text-muted-16{color:color-mix(in srgb,var(--muted) 16%, var(--text))}
+.bd-muted-16{border-color:color-mix(in srgb,var(--muted) 16%, var(--border))}
+.bg-text-16{background:color-mix(in srgb,var(--text) 16%, transparent)}
+.text-text-16{color:color-mix(in srgb,var(--text) 16%, var(--text))}
+.bd-text-16{border-color:color-mix(in srgb,var(--text) 16%, var(--border))}
+.bg-surface-16{background:color-mix(in srgb,var(--surface) 16%, transparent)}
+.text-surface-16{color:color-mix(in srgb,var(--surface) 16%, var(--text))}
+.bd-surface-16{border-color:color-mix(in srgb,var(--surface) 16%, var(--border))}
+.bg-card-16{background:color-mix(in srgb,var(--card) 16%, transparent)}
+.text-card-16{color:color-mix(in srgb,var(--card) 16%, var(--text))}
+.bd-card-16{border-color:color-mix(in srgb,var(--card) 16%, var(--border))}
+.bg-border-16{background:color-mix(in srgb,var(--border) 16%, transparent)}
+.text-border-16{color:color-mix(in srgb,var(--border) 16%, var(--text))}
+.bd-border-16{border-color:color-mix(in srgb,var(--border) 16%, var(--border))}
+.bg-primary-17{background:color-mix(in srgb,var(--primary) 17%, transparent)}
+.text-primary-17{color:color-mix(in srgb,var(--primary) 17%, var(--text))}
+.bd-primary-17{border-color:color-mix(in srgb,var(--primary) 17%, var(--border))}
+.bg-accent-17{background:color-mix(in srgb,var(--accent) 17%, transparent)}
+.text-accent-17{color:color-mix(in srgb,var(--accent) 17%, var(--text))}
+.bd-accent-17{border-color:color-mix(in srgb,var(--accent) 17%, var(--border))}
+.bg-warning-17{background:color-mix(in srgb,var(--warning) 17%, transparent)}
+.text-warning-17{color:color-mix(in srgb,var(--warning) 17%, var(--text))}
+.bd-warning-17{border-color:color-mix(in srgb,var(--warning) 17%, var(--border))}
+.bg-danger-17{background:color-mix(in srgb,var(--danger) 17%, transparent)}
+.text-danger-17{color:color-mix(in srgb,var(--danger) 17%, var(--text))}
+.bd-danger-17{border-color:color-mix(in srgb,var(--danger) 17%, var(--border))}
+.bg-success-17{background:color-mix(in srgb,var(--success) 17%, transparent)}
+.text-success-17{color:color-mix(in srgb,var(--success) 17%, var(--text))}
+.bd-success-17{border-color:color-mix(in srgb,var(--success) 17%, var(--border))}
+.bg-muted-17{background:color-mix(in srgb,var(--muted) 17%, transparent)}
+.text-muted-17{color:color-mix(in srgb,var(--muted) 17%, var(--text))}
+.bd-muted-17{border-color:color-mix(in srgb,var(--muted) 17%, var(--border))}
+.bg-text-17{background:color-mix(in srgb,var(--text) 17%, transparent)}
+.text-text-17{color:color-mix(in srgb,var(--text) 17%, var(--text))}
+.bd-text-17{border-color:color-mix(in srgb,var(--text) 17%, var(--border))}
+.bg-surface-17{background:color-mix(in srgb,var(--surface) 17%, transparent)}
+.text-surface-17{color:color-mix(in srgb,var(--surface) 17%, var(--text))}
+.bd-surface-17{border-color:color-mix(in srgb,var(--surface) 17%, var(--border))}
+.bg-card-17{background:color-mix(in srgb,var(--card) 17%, transparent)}
+.text-card-17{color:color-mix(in srgb,var(--card) 17%, var(--text))}
+.bd-card-17{border-color:color-mix(in srgb,var(--card) 17%, var(--border))}
+.bg-border-17{background:color-mix(in srgb,var(--border) 17%, transparent)}
+.text-border-17{color:color-mix(in srgb,var(--border) 17%, var(--text))}
+.bd-border-17{border-color:color-mix(in srgb,var(--border) 17%, var(--border))}
+.bg-primary-18{background:color-mix(in srgb,var(--primary) 18%, transparent)}
+.text-primary-18{color:color-mix(in srgb,var(--primary) 18%, var(--text))}
+.bd-primary-18{border-color:color-mix(in srgb,var(--primary) 18%, var(--border))}
+.bg-accent-18{background:color-mix(in srgb,var(--accent) 18%, transparent)}
+.text-accent-18{color:color-mix(in srgb,var(--accent) 18%, var(--text))}
+.bd-accent-18{border-color:color-mix(in srgb,var(--accent) 18%, var(--border))}
+.bg-warning-18{background:color-mix(in srgb,var(--warning) 18%, transparent)}
+.text-warning-18{color:color-mix(in srgb,var(--warning) 18%, var(--text))}
+.bd-warning-18{border-color:color-mix(in srgb,var(--warning) 18%, var(--border))}
+.bg-danger-18{background:color-mix(in srgb,var(--danger) 18%, transparent)}
+.text-danger-18{color:color-mix(in srgb,var(--danger) 18%, var(--text))}
+.bd-danger-18{border-color:color-mix(in srgb,var(--danger) 18%, var(--border))}
+.bg-success-18{background:color-mix(in srgb,var(--success) 18%, transparent)}
+.text-success-18{color:color-mix(in srgb,var(--success) 18%, var(--text))}
+.bd-success-18{border-color:color-mix(in srgb,var(--success) 18%, var(--border))}
+.bg-muted-18{background:color-mix(in srgb,var(--muted) 18%, transparent)}
+.text-muted-18{color:color-mix(in srgb,var(--muted) 18%, var(--text))}
+.bd-muted-18{border-color:color-mix(in srgb,var(--muted) 18%, var(--border))}
+.bg-text-18{background:color-mix(in srgb,var(--text) 18%, transparent)}
+.text-text-18{color:color-mix(in srgb,var(--text) 18%, var(--text))}
+.bd-text-18{border-color:color-mix(in srgb,var(--text) 18%, var(--border))}
+.bg-surface-18{background:color-mix(in srgb,var(--surface) 18%, transparent)}
+.text-surface-18{color:color-mix(in srgb,var(--surface) 18%, var(--text))}
+.bd-surface-18{border-color:color-mix(in srgb,var(--surface) 18%, var(--border))}
+.bg-card-18{background:color-mix(in srgb,var(--card) 18%, transparent)}
+.text-card-18{color:color-mix(in srgb,var(--card) 18%, var(--text))}
+.bd-card-18{border-color:color-mix(in srgb,var(--card) 18%, var(--border))}
+.bg-border-18{background:color-mix(in srgb,var(--border) 18%, transparent)}
+.text-border-18{color:color-mix(in srgb,var(--border) 18%, var(--text))}
+.bd-border-18{border-color:color-mix(in srgb,var(--border) 18%, var(--border))}
+.bg-primary-19{background:color-mix(in srgb,var(--primary) 19%, transparent)}
+.text-primary-19{color:color-mix(in srgb,var(--primary) 19%, var(--text))}
+.bd-primary-19{border-color:color-mix(in srgb,var(--primary) 19%, var(--border))}
+.bg-accent-19{background:color-mix(in srgb,var(--accent) 19%, transparent)}
+.text-accent-19{color:color-mix(in srgb,var(--accent) 19%, var(--text))}
+.bd-accent-19{border-color:color-mix(in srgb,var(--accent) 19%, var(--border))}
+.bg-warning-19{background:color-mix(in srgb,var(--warning) 19%, transparent)}
+.text-warning-19{color:color-mix(in srgb,var(--warning) 19%, var(--text))}
+.bd-warning-19{border-color:color-mix(in srgb,var(--warning) 19%, var(--border))}
+.bg-danger-19{background:color-mix(in srgb,var(--danger) 19%, transparent)}
+.text-danger-19{color:color-mix(in srgb,var(--danger) 19%, var(--text))}
+.bd-danger-19{border-color:color-mix(in srgb,var(--danger) 19%, var(--border))}
+.bg-success-19{background:color-mix(in srgb,var(--success) 19%, transparent)}
+.text-success-19{color:color-mix(in srgb,var(--success) 19%, var(--text))}
+.bd-success-19{border-color:color-mix(in srgb,var(--success) 19%, var(--border))}
+.bg-muted-19{background:color-mix(in srgb,var(--muted) 19%, transparent)}
+.text-muted-19{color:color-mix(in srgb,var(--muted) 19%, var(--text))}
+.bd-muted-19{border-color:color-mix(in srgb,var(--muted) 19%, var(--border))}
+.bg-text-19{background:color-mix(in srgb,var(--text) 19%, transparent)}
+.text-text-19{color:color-mix(in srgb,var(--text) 19%, var(--text))}
+.bd-text-19{border-color:color-mix(in srgb,var(--text) 19%, var(--border))}
+.bg-surface-19{background:color-mix(in srgb,var(--surface) 19%, transparent)}
+.text-surface-19{color:color-mix(in srgb,var(--surface) 19%, var(--text))}
+.bd-surface-19{border-color:color-mix(in srgb,var(--surface) 19%, var(--border))}
+.bg-card-19{background:color-mix(in srgb,var(--card) 19%, transparent)}
+.text-card-19{color:color-mix(in srgb,var(--card) 19%, var(--text))}
+.bd-card-19{border-color:color-mix(in srgb,var(--card) 19%, var(--border))}
+.bg-border-19{background:color-mix(in srgb,var(--border) 19%, transparent)}
+.text-border-19{color:color-mix(in srgb,var(--border) 19%, var(--text))}
+.bd-border-19{border-color:color-mix(in srgb,var(--border) 19%, var(--border))}
+.bg-primary-20{background:color-mix(in srgb,var(--primary) 20%, transparent)}
+.text-primary-20{color:color-mix(in srgb,var(--primary) 20%, var(--text))}
+.bd-primary-20{border-color:color-mix(in srgb,var(--primary) 20%, var(--border))}
+.bg-accent-20{background:color-mix(in srgb,var(--accent) 20%, transparent)}
+.text-accent-20{color:color-mix(in srgb,var(--accent) 20%, var(--text))}
+.bd-accent-20{border-color:color-mix(in srgb,var(--accent) 20%, var(--border))}
+.bg-warning-20{background:color-mix(in srgb,var(--warning) 20%, transparent)}
+.text-warning-20{color:color-mix(in srgb,var(--warning) 20%, var(--text))}
+.bd-warning-20{border-color:color-mix(in srgb,var(--warning) 20%, var(--border))}
+.bg-danger-20{background:color-mix(in srgb,var(--danger) 20%, transparent)}
+.text-danger-20{color:color-mix(in srgb,var(--danger) 20%, var(--text))}
+.bd-danger-20{border-color:color-mix(in srgb,var(--danger) 20%, var(--border))}
+.bg-success-20{background:color-mix(in srgb,var(--success) 20%, transparent)}
+.text-success-20{color:color-mix(in srgb,var(--success) 20%, var(--text))}
+.bd-success-20{border-color:color-mix(in srgb,var(--success) 20%, var(--border))}
+.bg-muted-20{background:color-mix(in srgb,var(--muted) 20%, transparent)}
+.text-muted-20{color:color-mix(in srgb,var(--muted) 20%, var(--text))}
+.bd-muted-20{border-color:color-mix(in srgb,var(--muted) 20%, var(--border))}
+.bg-text-20{background:color-mix(in srgb,var(--text) 20%, transparent)}
+.text-text-20{color:color-mix(in srgb,var(--text) 20%, var(--text))}
+.bd-text-20{border-color:color-mix(in srgb,var(--text) 20%, var(--border))}
+.bg-surface-20{background:color-mix(in srgb,var(--surface) 20%, transparent)}
+.text-surface-20{color:color-mix(in srgb,var(--surface) 20%, var(--text))}
+.bd-surface-20{border-color:color-mix(in srgb,var(--surface) 20%, var(--border))}
+.bg-card-20{background:color-mix(in srgb,var(--card) 20%, transparent)}
+.text-card-20{color:color-mix(in srgb,var(--card) 20%, var(--text))}
+.bd-card-20{border-color:color-mix(in srgb,var(--card) 20%, var(--border))}
+.bg-border-20{background:color-mix(in srgb,var(--border) 20%, transparent)}
+.text-border-20{color:color-mix(in srgb,var(--border) 20%, var(--text))}
+.bd-border-20{border-color:color-mix(in srgb,var(--border) 20%, var(--border))}
+.bg-primary-21{background:color-mix(in srgb,var(--primary) 21%, transparent)}
+.text-primary-21{color:color-mix(in srgb,var(--primary) 21%, var(--text))}
+.bd-primary-21{border-color:color-mix(in srgb,var(--primary) 21%, var(--border))}
+.bg-accent-21{background:color-mix(in srgb,var(--accent) 21%, transparent)}
+.text-accent-21{color:color-mix(in srgb,var(--accent) 21%, var(--text))}
+.bd-accent-21{border-color:color-mix(in srgb,var(--accent) 21%, var(--border))}
+.bg-warning-21{background:color-mix(in srgb,var(--warning) 21%, transparent)}
+.text-warning-21{color:color-mix(in srgb,var(--warning) 21%, var(--text))}
+.bd-warning-21{border-color:color-mix(in srgb,var(--warning) 21%, var(--border))}
+.bg-danger-21{background:color-mix(in srgb,var(--danger) 21%, transparent)}
+.text-danger-21{color:color-mix(in srgb,var(--danger) 21%, var(--text))}
+.bd-danger-21{border-color:color-mix(in srgb,var(--danger) 21%, var(--border))}
+.bg-success-21{background:color-mix(in srgb,var(--success) 21%, transparent)}
+.text-success-21{color:color-mix(in srgb,var(--success) 21%, var(--text))}
+.bd-success-21{border-color:color-mix(in srgb,var(--success) 21%, var(--border))}
+.bg-muted-21{background:color-mix(in srgb,var(--muted) 21%, transparent)}
+.text-muted-21{color:color-mix(in srgb,var(--muted) 21%, var(--text))}
+.bd-muted-21{border-color:color-mix(in srgb,var(--muted) 21%, var(--border))}
+.bg-text-21{background:color-mix(in srgb,var(--text) 21%, transparent)}
+.text-text-21{color:color-mix(in srgb,var(--text) 21%, var(--text))}
+.bd-text-21{border-color:color-mix(in srgb,var(--text) 21%, var(--border))}
+.bg-surface-21{background:color-mix(in srgb,var(--surface) 21%, transparent)}
+.text-surface-21{color:color-mix(in srgb,var(--surface) 21%, var(--text))}
+.bd-surface-21{border-color:color-mix(in srgb,var(--surface) 21%, var(--border))}
+.bg-card-21{background:color-mix(in srgb,var(--card) 21%, transparent)}
+.text-card-21{color:color-mix(in srgb,var(--card) 21%, var(--text))}
+.bd-card-21{border-color:color-mix(in srgb,var(--card) 21%, var(--border))}
+.bg-border-21{background:color-mix(in srgb,var(--border) 21%, transparent)}
+.text-border-21{color:color-mix(in srgb,var(--border) 21%, var(--text))}
+.bd-border-21{border-color:color-mix(in srgb,var(--border) 21%, var(--border))}
+.bg-primary-22{background:color-mix(in srgb,var(--primary) 22%, transparent)}
+.text-primary-22{color:color-mix(in srgb,var(--primary) 22%, var(--text))}
+.bd-primary-22{border-color:color-mix(in srgb,var(--primary) 22%, var(--border))}
+.bg-accent-22{background:color-mix(in srgb,var(--accent) 22%, transparent)}
+.text-accent-22{color:color-mix(in srgb,var(--accent) 22%, var(--text))}
+.bd-accent-22{border-color:color-mix(in srgb,var(--accent) 22%, var(--border))}
+.bg-warning-22{background:color-mix(in srgb,var(--warning) 22%, transparent)}
+.text-warning-22{color:color-mix(in srgb,var(--warning) 22%, var(--text))}
+.bd-warning-22{border-color:color-mix(in srgb,var(--warning) 22%, var(--border))}
+.bg-danger-22{background:color-mix(in srgb,var(--danger) 22%, transparent)}
+.text-danger-22{color:color-mix(in srgb,var(--danger) 22%, var(--text))}
+.bd-danger-22{border-color:color-mix(in srgb,var(--danger) 22%, var(--border))}
+.bg-success-22{background:color-mix(in srgb,var(--success) 22%, transparent)}
+.text-success-22{color:color-mix(in srgb,var(--success) 22%, var(--text))}
+.bd-success-22{border-color:color-mix(in srgb,var(--success) 22%, var(--border))}
+.bg-muted-22{background:color-mix(in srgb,var(--muted) 22%, transparent)}
+.text-muted-22{color:color-mix(in srgb,var(--muted) 22%, var(--text))}
+.bd-muted-22{border-color:color-mix(in srgb,var(--muted) 22%, var(--border))}
+.bg-text-22{background:color-mix(in srgb,var(--text) 22%, transparent)}
+.text-text-22{color:color-mix(in srgb,var(--text) 22%, var(--text))}
+.bd-text-22{border-color:color-mix(in srgb,var(--text) 22%, var(--border))}
+.bg-surface-22{background:color-mix(in srgb,var(--surface) 22%, transparent)}
+.text-surface-22{color:color-mix(in srgb,var(--surface) 22%, var(--text))}
+.bd-surface-22{border-color:color-mix(in srgb,var(--surface) 22%, var(--border))}
+.bg-card-22{background:color-mix(in srgb,var(--card) 22%, transparent)}
+.text-card-22{color:color-mix(in srgb,var(--card) 22%, var(--text))}
+.bd-card-22{border-color:color-mix(in srgb,var(--card) 22%, var(--border))}
+.bg-border-22{background:color-mix(in srgb,var(--border) 22%, transparent)}
+.text-border-22{color:color-mix(in srgb,var(--border) 22%, var(--text))}
+.bd-border-22{border-color:color-mix(in srgb,var(--border) 22%, var(--border))}
+.bg-primary-23{background:color-mix(in srgb,var(--primary) 23%, transparent)}
+.text-primary-23{color:color-mix(in srgb,var(--primary) 23%, var(--text))}
+.bd-primary-23{border-color:color-mix(in srgb,var(--primary) 23%, var(--border))}
+.bg-accent-23{background:color-mix(in srgb,var(--accent) 23%, transparent)}
+.text-accent-23{color:color-mix(in srgb,var(--accent) 23%, var(--text))}
+.bd-accent-23{border-color:color-mix(in srgb,var(--accent) 23%, var(--border))}
+.bg-warning-23{background:color-mix(in srgb,var(--warning) 23%, transparent)}
+.text-warning-23{color:color-mix(in srgb,var(--warning) 23%, var(--text))}
+.bd-warning-23{border-color:color-mix(in srgb,var(--warning) 23%, var(--border))}
+.bg-danger-23{background:color-mix(in srgb,var(--danger) 23%, transparent)}
+.text-danger-23{color:color-mix(in srgb,var(--danger) 23%, var(--text))}
+.bd-danger-23{border-color:color-mix(in srgb,var(--danger) 23%, var(--border))}
+.bg-success-23{background:color-mix(in srgb,var(--success) 23%, transparent)}
+.text-success-23{color:color-mix(in srgb,var(--success) 23%, var(--text))}
+.bd-success-23{border-color:color-mix(in srgb,var(--success) 23%, var(--border))}
+.bg-muted-23{background:color-mix(in srgb,var(--muted) 23%, transparent)}
+.text-muted-23{color:color-mix(in srgb,var(--muted) 23%, var(--text))}
+.bd-muted-23{border-color:color-mix(in srgb,var(--muted) 23%, var(--border))}
+.bg-text-23{background:color-mix(in srgb,var(--text) 23%, transparent)}
+.text-text-23{color:color-mix(in srgb,var(--text) 23%, var(--text))}
+.bd-text-23{border-color:color-mix(in srgb,var(--text) 23%, var(--border))}
+.bg-surface-23{background:color-mix(in srgb,var(--surface) 23%, transparent)}
+.text-surface-23{color:color-mix(in srgb,var(--surface) 23%, var(--text))}
+.bd-surface-23{border-color:color-mix(in srgb,var(--surface) 23%, var(--border))}
+.bg-card-23{background:color-mix(in srgb,var(--card) 23%, transparent)}
+.text-card-23{color:color-mix(in srgb,var(--card) 23%, var(--text))}
+.bd-card-23{border-color:color-mix(in srgb,var(--card) 23%, var(--border))}
+.bg-border-23{background:color-mix(in srgb,var(--border) 23%, transparent)}
+.text-border-23{color:color-mix(in srgb,var(--border) 23%, var(--text))}
+.bd-border-23{border-color:color-mix(in srgb,var(--border) 23%, var(--border))}
+.bg-primary-24{background:color-mix(in srgb,var(--primary) 24%, transparent)}
+.text-primary-24{color:color-mix(in srgb,var(--primary) 24%, var(--text))}
+.bd-primary-24{border-color:color-mix(in srgb,var(--primary) 24%, var(--border))}
+.bg-accent-24{background:color-mix(in srgb,var(--accent) 24%, transparent)}
+.text-accent-24{color:color-mix(in srgb,var(--accent) 24%, var(--text))}
+.bd-accent-24{border-color:color-mix(in srgb,var(--accent) 24%, var(--border))}
+.bg-warning-24{background:color-mix(in srgb,var(--warning) 24%, transparent)}
+.text-warning-24{color:color-mix(in srgb,var(--warning) 24%, var(--text))}
+.bd-warning-24{border-color:color-mix(in srgb,var(--warning) 24%, var(--border))}
+.bg-danger-24{background:color-mix(in srgb,var(--danger) 24%, transparent)}
+.text-danger-24{color:color-mix(in srgb,var(--danger) 24%, var(--text))}
+.bd-danger-24{border-color:color-mix(in srgb,var(--danger) 24%, var(--border))}
+.bg-success-24{background:color-mix(in srgb,var(--success) 24%, transparent)}
+.text-success-24{color:color-mix(in srgb,var(--success) 24%, var(--text))}
+.bd-success-24{border-color:color-mix(in srgb,var(--success) 24%, var(--border))}
+.bg-muted-24{background:color-mix(in srgb,var(--muted) 24%, transparent)}
+.text-muted-24{color:color-mix(in srgb,var(--muted) 24%, var(--text))}
+.bd-muted-24{border-color:color-mix(in srgb,var(--muted) 24%, var(--border))}
+.bg-text-24{background:color-mix(in srgb,var(--text) 24%, transparent)}
+.text-text-24{color:color-mix(in srgb,var(--text) 24%, var(--text))}
+.bd-text-24{border-color:color-mix(in srgb,var(--text) 24%, var(--border))}
+.bg-surface-24{background:color-mix(in srgb,var(--surface) 24%, transparent)}
+.text-surface-24{color:color-mix(in srgb,var(--surface) 24%, var(--text))}
+.bd-surface-24{border-color:color-mix(in srgb,var(--surface) 24%, var(--border))}
+.bg-card-24{background:color-mix(in srgb,var(--card) 24%, transparent)}
+.text-card-24{color:color-mix(in srgb,var(--card) 24%, var(--text))}
+.bd-card-24{border-color:color-mix(in srgb,var(--card) 24%, var(--border))}
+.bg-border-24{background:color-mix(in srgb,var(--border) 24%, transparent)}
+.text-border-24{color:color-mix(in srgb,var(--border) 24%, var(--text))}
+.bd-border-24{border-color:color-mix(in srgb,var(--border) 24%, var(--border))}
+.bg-primary-25{background:color-mix(in srgb,var(--primary) 25%, transparent)}
+.text-primary-25{color:color-mix(in srgb,var(--primary) 25%, var(--text))}
+.bd-primary-25{border-color:color-mix(in srgb,var(--primary) 25%, var(--border))}
+.bg-accent-25{background:color-mix(in srgb,var(--accent) 25%, transparent)}
+.text-accent-25{color:color-mix(in srgb,var(--accent) 25%, var(--text))}
+.bd-accent-25{border-color:color-mix(in srgb,var(--accent) 25%, var(--border))}
+.bg-warning-25{background:color-mix(in srgb,var(--warning) 25%, transparent)}
+.text-warning-25{color:color-mix(in srgb,var(--warning) 25%, var(--text))}
+.bd-warning-25{border-color:color-mix(in srgb,var(--warning) 25%, var(--border))}
+.bg-danger-25{background:color-mix(in srgb,var(--danger) 25%, transparent)}
+.text-danger-25{color:color-mix(in srgb,var(--danger) 25%, var(--text))}
+.bd-danger-25{border-color:color-mix(in srgb,var(--danger) 25%, var(--border))}
+.bg-success-25{background:color-mix(in srgb,var(--success) 25%, transparent)}
+.text-success-25{color:color-mix(in srgb,var(--success) 25%, var(--text))}
+.bd-success-25{border-color:color-mix(in srgb,var(--success) 25%, var(--border))}
+.bg-muted-25{background:color-mix(in srgb,var(--muted) 25%, transparent)}
+.text-muted-25{color:color-mix(in srgb,var(--muted) 25%, var(--text))}
+.bd-muted-25{border-color:color-mix(in srgb,var(--muted) 25%, var(--border))}
+.bg-text-25{background:color-mix(in srgb,var(--text) 25%, transparent)}
+.text-text-25{color:color-mix(in srgb,var(--text) 25%, var(--text))}
+.bd-text-25{border-color:color-mix(in srgb,var(--text) 25%, var(--border))}
+.bg-surface-25{background:color-mix(in srgb,var(--surface) 25%, transparent)}
+.text-surface-25{color:color-mix(in srgb,var(--surface) 25%, var(--text))}
+.bd-surface-25{border-color:color-mix(in srgb,var(--surface) 25%, var(--border))}
+.bg-card-25{background:color-mix(in srgb,var(--card) 25%, transparent)}
+.text-card-25{color:color-mix(in srgb,var(--card) 25%, var(--text))}
+.bd-card-25{border-color:color-mix(in srgb,var(--card) 25%, var(--border))}
+.bg-border-25{background:color-mix(in srgb,var(--border) 25%, transparent)}
+.text-border-25{color:color-mix(in srgb,var(--border) 25%, var(--text))}
+.bd-border-25{border-color:color-mix(in srgb,var(--border) 25%, var(--border))}
+.bg-primary-26{background:color-mix(in srgb,var(--primary) 26%, transparent)}
+.text-primary-26{color:color-mix(in srgb,var(--primary) 26%, var(--text))}
+.bd-primary-26{border-color:color-mix(in srgb,var(--primary) 26%, var(--border))}
+.bg-accent-26{background:color-mix(in srgb,var(--accent) 26%, transparent)}
+.text-accent-26{color:color-mix(in srgb,var(--accent) 26%, var(--text))}
+.bd-accent-26{border-color:color-mix(in srgb,var(--accent) 26%, var(--border))}
+.bg-warning-26{background:color-mix(in srgb,var(--warning) 26%, transparent)}
+.text-warning-26{color:color-mix(in srgb,var(--warning) 26%, var(--text))}
+.bd-warning-26{border-color:color-mix(in srgb,var(--warning) 26%, var(--border))}
+.bg-danger-26{background:color-mix(in srgb,var(--danger) 26%, transparent)}
+.text-danger-26{color:color-mix(in srgb,var(--danger) 26%, var(--text))}
+.bd-danger-26{border-color:color-mix(in srgb,var(--danger) 26%, var(--border))}
+.bg-success-26{background:color-mix(in srgb,var(--success) 26%, transparent)}
+.text-success-26{color:color-mix(in srgb,var(--success) 26%, var(--text))}
+.bd-success-26{border-color:color-mix(in srgb,var(--success) 26%, var(--border))}
+.bg-muted-26{background:color-mix(in srgb,var(--muted) 26%, transparent)}
+.text-muted-26{color:color-mix(in srgb,var(--muted) 26%, var(--text))}
+.bd-muted-26{border-color:color-mix(in srgb,var(--muted) 26%, var(--border))}
+.bg-text-26{background:color-mix(in srgb,var(--text) 26%, transparent)}
+.text-text-26{color:color-mix(in srgb,var(--text) 26%, var(--text))}
+.bd-text-26{border-color:color-mix(in srgb,var(--text) 26%, var(--border))}
+.bg-surface-26{background:color-mix(in srgb,var(--surface) 26%, transparent)}
+.text-surface-26{color:color-mix(in srgb,var(--surface) 26%, var(--text))}
+.bd-surface-26{border-color:color-mix(in srgb,var(--surface) 26%, var(--border))}
+.bg-card-26{background:color-mix(in srgb,var(--card) 26%, transparent)}
+.text-card-26{color:color-mix(in srgb,var(--card) 26%, var(--text))}
+.bd-card-26{border-color:color-mix(in srgb,var(--card) 26%, var(--border))}
+.bg-border-26{background:color-mix(in srgb,var(--border) 26%, transparent)}
+.text-border-26{color:color-mix(in srgb,var(--border) 26%, var(--text))}
+.bd-border-26{border-color:color-mix(in srgb,var(--border) 26%, var(--border))}
+.bg-primary-27{background:color-mix(in srgb,var(--primary) 27%, transparent)}
+.text-primary-27{color:color-mix(in srgb,var(--primary) 27%, var(--text))}
+.bd-primary-27{border-color:color-mix(in srgb,var(--primary) 27%, var(--border))}
+.bg-accent-27{background:color-mix(in srgb,var(--accent) 27%, transparent)}
+.text-accent-27{color:color-mix(in srgb,var(--accent) 27%, var(--text))}
+.bd-accent-27{border-color:color-mix(in srgb,var(--accent) 27%, var(--border))}
+.bg-warning-27{background:color-mix(in srgb,var(--warning) 27%, transparent)}
+.text-warning-27{color:color-mix(in srgb,var(--warning) 27%, var(--text))}
+.bd-warning-27{border-color:color-mix(in srgb,var(--warning) 27%, var(--border))}
+.bg-danger-27{background:color-mix(in srgb,var(--danger) 27%, transparent)}
+.text-danger-27{color:color-mix(in srgb,var(--danger) 27%, var(--text))}
+.bd-danger-27{border-color:color-mix(in srgb,var(--danger) 27%, var(--border))}
+.bg-success-27{background:color-mix(in srgb,var(--success) 27%, transparent)}
+.text-success-27{color:color-mix(in srgb,var(--success) 27%, var(--text))}
+.bd-success-27{border-color:color-mix(in srgb,var(--success) 27%, var(--border))}
+.bg-muted-27{background:color-mix(in srgb,var(--muted) 27%, transparent)}
+.text-muted-27{color:color-mix(in srgb,var(--muted) 27%, var(--text))}
+.bd-muted-27{border-color:color-mix(in srgb,var(--muted) 27%, var(--border))}
+.bg-text-27{background:color-mix(in srgb,var(--text) 27%, transparent)}
+.text-text-27{color:color-mix(in srgb,var(--text) 27%, var(--text))}
+.bd-text-27{border-color:color-mix(in srgb,var(--text) 27%, var(--border))}
+.bg-surface-27{background:color-mix(in srgb,var(--surface) 27%, transparent)}
+.text-surface-27{color:color-mix(in srgb,var(--surface) 27%, var(--text))}
+.bd-surface-27{border-color:color-mix(in srgb,var(--surface) 27%, var(--border))}
+.bg-card-27{background:color-mix(in srgb,var(--card) 27%, transparent)}
+.text-card-27{color:color-mix(in srgb,var(--card) 27%, var(--text))}
+.bd-card-27{border-color:color-mix(in srgb,var(--card) 27%, var(--border))}
+.bg-border-27{background:color-mix(in srgb,var(--border) 27%, transparent)}
+.text-border-27{color:color-mix(in srgb,var(--border) 27%, var(--text))}
+.bd-border-27{border-color:color-mix(in srgb,var(--border) 27%, var(--border))}
+.bg-primary-28{background:color-mix(in srgb,var(--primary) 28%, transparent)}
+.text-primary-28{color:color-mix(in srgb,var(--primary) 28%, var(--text))}
+.bd-primary-28{border-color:color-mix(in srgb,var(--primary) 28%, var(--border))}
+.bg-accent-28{background:color-mix(in srgb,var(--accent) 28%, transparent)}
+.text-accent-28{color:color-mix(in srgb,var(--accent) 28%, var(--text))}
+.bd-accent-28{border-color:color-mix(in srgb,var(--accent) 28%, var(--border))}
+.bg-warning-28{background:color-mix(in srgb,var(--warning) 28%, transparent)}
+.text-warning-28{color:color-mix(in srgb,var(--warning) 28%, var(--text))}
+.bd-warning-28{border-color:color-mix(in srgb,var(--warning) 28%, var(--border))}
+.bg-danger-28{background:color-mix(in srgb,var(--danger) 28%, transparent)}
+.text-danger-28{color:color-mix(in srgb,var(--danger) 28%, var(--text))}
+.bd-danger-28{border-color:color-mix(in srgb,var(--danger) 28%, var(--border))}
+.bg-success-28{background:color-mix(in srgb,var(--success) 28%, transparent)}
+.text-success-28{color:color-mix(in srgb,var(--success) 28%, var(--text))}
+.bd-success-28{border-color:color-mix(in srgb,var(--success) 28%, var(--border))}
+.bg-muted-28{background:color-mix(in srgb,var(--muted) 28%, transparent)}
+.text-muted-28{color:color-mix(in srgb,var(--muted) 28%, var(--text))}
+.bd-muted-28{border-color:color-mix(in srgb,var(--muted) 28%, var(--border))}
+.bg-text-28{background:color-mix(in srgb,var(--text) 28%, transparent)}
+.text-text-28{color:color-mix(in srgb,var(--text) 28%, var(--text))}
+.bd-text-28{border-color:color-mix(in srgb,var(--text) 28%, var(--border))}
+.bg-surface-28{background:color-mix(in srgb,var(--surface) 28%, transparent)}
+.text-surface-28{color:color-mix(in srgb,var(--surface) 28%, var(--text))}
+.bd-surface-28{border-color:color-mix(in srgb,var(--surface) 28%, var(--border))}
+.bg-card-28{background:color-mix(in srgb,var(--card) 28%, transparent)}
+.text-card-28{color:color-mix(in srgb,var(--card) 28%, var(--text))}
+.bd-card-28{border-color:color-mix(in srgb,var(--card) 28%, var(--border))}
+.bg-border-28{background:color-mix(in srgb,var(--border) 28%, transparent)}
+.text-border-28{color:color-mix(in srgb,var(--border) 28%, var(--text))}
+.bd-border-28{border-color:color-mix(in srgb,var(--border) 28%, var(--border))}
+.bg-primary-29{background:color-mix(in srgb,var(--primary) 29%, transparent)}
+.text-primary-29{color:color-mix(in srgb,var(--primary) 29%, var(--text))}
+.bd-primary-29{border-color:color-mix(in srgb,var(--primary) 29%, var(--border))}
+.bg-accent-29{background:color-mix(in srgb,var(--accent) 29%, transparent)}
+.text-accent-29{color:color-mix(in srgb,var(--accent) 29%, var(--text))}
+.bd-accent-29{border-color:color-mix(in srgb,var(--accent) 29%, var(--border))}
+.bg-warning-29{background:color-mix(in srgb,var(--warning) 29%, transparent)}
+.text-warning-29{color:color-mix(in srgb,var(--warning) 29%, var(--text))}
+.bd-warning-29{border-color:color-mix(in srgb,var(--warning) 29%, var(--border))}
+.bg-danger-29{background:color-mix(in srgb,var(--danger) 29%, transparent)}
+.text-danger-29{color:color-mix(in srgb,var(--danger) 29%, var(--text))}
+.bd-danger-29{border-color:color-mix(in srgb,var(--danger) 29%, var(--border))}
+.bg-success-29{background:color-mix(in srgb,var(--success) 29%, transparent)}
+.text-success-29{color:color-mix(in srgb,var(--success) 29%, var(--text))}
+.bd-success-29{border-color:color-mix(in srgb,var(--success) 29%, var(--border))}
+.bg-muted-29{background:color-mix(in srgb,var(--muted) 29%, transparent)}
+.text-muted-29{color:color-mix(in srgb,var(--muted) 29%, var(--text))}
+.bd-muted-29{border-color:color-mix(in srgb,var(--muted) 29%, var(--border))}
+.bg-text-29{background:color-mix(in srgb,var(--text) 29%, transparent)}
+.text-text-29{color:color-mix(in srgb,var(--text) 29%, var(--text))}
+.bd-text-29{border-color:color-mix(in srgb,var(--text) 29%, var(--border))}
+.bg-surface-29{background:color-mix(in srgb,var(--surface) 29%, transparent)}
+.text-surface-29{color:color-mix(in srgb,var(--surface) 29%, var(--text))}
+.bd-surface-29{border-color:color-mix(in srgb,var(--surface) 29%, var(--border))}
+.bg-card-29{background:color-mix(in srgb,var(--card) 29%, transparent)}
+.text-card-29{color:color-mix(in srgb,var(--card) 29%, var(--text))}
+.bd-card-29{border-color:color-mix(in srgb,var(--card) 29%, var(--border))}
+.bg-border-29{background:color-mix(in srgb,var(--border) 29%, transparent)}
+.text-border-29{color:color-mix(in srgb,var(--border) 29%, var(--text))}
+.bd-border-29{border-color:color-mix(in srgb,var(--border) 29%, var(--border))}
+.bg-primary-30{background:color-mix(in srgb,var(--primary) 30%, transparent)}
+.text-primary-30{color:color-mix(in srgb,var(--primary) 30%, var(--text))}
+.bd-primary-30{border-color:color-mix(in srgb,var(--primary) 30%, var(--border))}
+.bg-accent-30{background:color-mix(in srgb,var(--accent) 30%, transparent)}
+.text-accent-30{color:color-mix(in srgb,var(--accent) 30%, var(--text))}
+.bd-accent-30{border-color:color-mix(in srgb,var(--accent) 30%, var(--border))}
+.bg-warning-30{background:color-mix(in srgb,var(--warning) 30%, transparent)}
+.text-warning-30{color:color-mix(in srgb,var(--warning) 30%, var(--text))}
+.bd-warning-30{border-color:color-mix(in srgb,var(--warning) 30%, var(--border))}
+.bg-danger-30{background:color-mix(in srgb,var(--danger) 30%, transparent)}
+.text-danger-30{color:color-mix(in srgb,var(--danger) 30%, var(--text))}
+.bd-danger-30{border-color:color-mix(in srgb,var(--danger) 30%, var(--border))}
+.bg-success-30{background:color-mix(in srgb,var(--success) 30%, transparent)}
+.text-success-30{color:color-mix(in srgb,var(--success) 30%, var(--text))}
+.bd-success-30{border-color:color-mix(in srgb,var(--success) 30%, var(--border))}
+.bg-muted-30{background:color-mix(in srgb,var(--muted) 30%, transparent)}
+.text-muted-30{color:color-mix(in srgb,var(--muted) 30%, var(--text))}
+.bd-muted-30{border-color:color-mix(in srgb,var(--muted) 30%, var(--border))}
+.bg-text-30{background:color-mix(in srgb,var(--text) 30%, transparent)}
+.text-text-30{color:color-mix(in srgb,var(--text) 30%, var(--text))}
+.bd-text-30{border-color:color-mix(in srgb,var(--text) 30%, var(--border))}
+.bg-surface-30{background:color-mix(in srgb,var(--surface) 30%, transparent)}
+.text-surface-30{color:color-mix(in srgb,var(--surface) 30%, var(--text))}
+.bd-surface-30{border-color:color-mix(in srgb,var(--surface) 30%, var(--border))}
+.bg-card-30{background:color-mix(in srgb,var(--card) 30%, transparent)}
+.text-card-30{color:color-mix(in srgb,var(--card) 30%, var(--text))}
+.bd-card-30{border-color:color-mix(in srgb,var(--card) 30%, var(--border))}
+.bg-border-30{background:color-mix(in srgb,var(--border) 30%, transparent)}
+.text-border-30{color:color-mix(in srgb,var(--border) 30%, var(--text))}
+.bd-border-30{border-color:color-mix(in srgb,var(--border) 30%, var(--border))}
+.bg-primary-31{background:color-mix(in srgb,var(--primary) 31%, transparent)}
+.text-primary-31{color:color-mix(in srgb,var(--primary) 31%, var(--text))}
+.bd-primary-31{border-color:color-mix(in srgb,var(--primary) 31%, var(--border))}
+.bg-accent-31{background:color-mix(in srgb,var(--accent) 31%, transparent)}
+.text-accent-31{color:color-mix(in srgb,var(--accent) 31%, var(--text))}
+.bd-accent-31{border-color:color-mix(in srgb,var(--accent) 31%, var(--border))}
+.bg-warning-31{background:color-mix(in srgb,var(--warning) 31%, transparent)}
+.text-warning-31{color:color-mix(in srgb,var(--warning) 31%, var(--text))}
+.bd-warning-31{border-color:color-mix(in srgb,var(--warning) 31%, var(--border))}
+.bg-danger-31{background:color-mix(in srgb,var(--danger) 31%, transparent)}
+.text-danger-31{color:color-mix(in srgb,var(--danger) 31%, var(--text))}
+.bd-danger-31{border-color:color-mix(in srgb,var(--danger) 31%, var(--border))}
+.bg-success-31{background:color-mix(in srgb,var(--success) 31%, transparent)}
+.text-success-31{color:color-mix(in srgb,var(--success) 31%, var(--text))}
+.bd-success-31{border-color:color-mix(in srgb,var(--success) 31%, var(--border))}
+.bg-muted-31{background:color-mix(in srgb,var(--muted) 31%, transparent)}
+.text-muted-31{color:color-mix(in srgb,var(--muted) 31%, var(--text))}
+.bd-muted-31{border-color:color-mix(in srgb,var(--muted) 31%, var(--border))}
+.bg-text-31{background:color-mix(in srgb,var(--text) 31%, transparent)}
+.text-text-31{color:color-mix(in srgb,var(--text) 31%, var(--text))}
+.bd-text-31{border-color:color-mix(in srgb,var(--text) 31%, var(--border))}
+.bg-surface-31{background:color-mix(in srgb,var(--surface) 31%, transparent)}
+.text-surface-31{color:color-mix(in srgb,var(--surface) 31%, var(--text))}
+.bd-surface-31{border-color:color-mix(in srgb,var(--surface) 31%, var(--border))}
+.bg-card-31{background:color-mix(in srgb,var(--card) 31%, transparent)}
+.text-card-31{color:color-mix(in srgb,var(--card) 31%, var(--text))}
+.bd-card-31{border-color:color-mix(in srgb,var(--card) 31%, var(--border))}
+.bg-border-31{background:color-mix(in srgb,var(--border) 31%, transparent)}
+.text-border-31{color:color-mix(in srgb,var(--border) 31%, var(--text))}
+.bd-border-31{border-color:color-mix(in srgb,var(--border) 31%, var(--border))}
+.bg-primary-32{background:color-mix(in srgb,var(--primary) 32%, transparent)}
+.text-primary-32{color:color-mix(in srgb,var(--primary) 32%, var(--text))}
+.bd-primary-32{border-color:color-mix(in srgb,var(--primary) 32%, var(--border))}
+.bg-accent-32{background:color-mix(in srgb,var(--accent) 32%, transparent)}
+.text-accent-32{color:color-mix(in srgb,var(--accent) 32%, var(--text))}
+.bd-accent-32{border-color:color-mix(in srgb,var(--accent) 32%, var(--border))}
+.bg-warning-32{background:color-mix(in srgb,var(--warning) 32%, transparent)}
+.text-warning-32{color:color-mix(in srgb,var(--warning) 32%, var(--text))}
+.bd-warning-32{border-color:color-mix(in srgb,var(--warning) 32%, var(--border))}
+.bg-danger-32{background:color-mix(in srgb,var(--danger) 32%, transparent)}
+.text-danger-32{color:color-mix(in srgb,var(--danger) 32%, var(--text))}
+.bd-danger-32{border-color:color-mix(in srgb,var(--danger) 32%, var(--border))}
+.bg-success-32{background:color-mix(in srgb,var(--success) 32%, transparent)}
+.text-success-32{color:color-mix(in srgb,var(--success) 32%, var(--text))}
+.bd-success-32{border-color:color-mix(in srgb,var(--success) 32%, var(--border))}
+.bg-muted-32{background:color-mix(in srgb,var(--muted) 32%, transparent)}
+.text-muted-32{color:color-mix(in srgb,var(--muted) 32%, var(--text))}
+.bd-muted-32{border-color:color-mix(in srgb,var(--muted) 32%, var(--border))}
+.bg-text-32{background:color-mix(in srgb,var(--text) 32%, transparent)}
+.text-text-32{color:color-mix(in srgb,var(--text) 32%, var(--text))}
+.bd-text-32{border-color:color-mix(in srgb,var(--text) 32%, var(--border))}
+.bg-surface-32{background:color-mix(in srgb,var(--surface) 32%, transparent)}
+.text-surface-32{color:color-mix(in srgb,var(--surface) 32%, var(--text))}
+.bd-surface-32{border-color:color-mix(in srgb,var(--surface) 32%, var(--border))}
+.bg-card-32{background:color-mix(in srgb,var(--card) 32%, transparent)}
+.text-card-32{color:color-mix(in srgb,var(--card) 32%, var(--text))}
+.bd-card-32{border-color:color-mix(in srgb,var(--card) 32%, var(--border))}
+.bg-border-32{background:color-mix(in srgb,var(--border) 32%, transparent)}
+.text-border-32{color:color-mix(in srgb,var(--border) 32%, var(--text))}
+.bd-border-32{border-color:color-mix(in srgb,var(--border) 32%, var(--border))}
+.bg-primary-33{background:color-mix(in srgb,var(--primary) 33%, transparent)}
+.text-primary-33{color:color-mix(in srgb,var(--primary) 33%, var(--text))}
+.bd-primary-33{border-color:color-mix(in srgb,var(--primary) 33%, var(--border))}
+.bg-accent-33{background:color-mix(in srgb,var(--accent) 33%, transparent)}
+.text-accent-33{color:color-mix(in srgb,var(--accent) 33%, var(--text))}
+.bd-accent-33{border-color:color-mix(in srgb,var(--accent) 33%, var(--border))}
+.bg-warning-33{background:color-mix(in srgb,var(--warning) 33%, transparent)}
+.text-warning-33{color:color-mix(in srgb,var(--warning) 33%, var(--text))}
+.bd-warning-33{border-color:color-mix(in srgb,var(--warning) 33%, var(--border))}
+.bg-danger-33{background:color-mix(in srgb,var(--danger) 33%, transparent)}
+.text-danger-33{color:color-mix(in srgb,var(--danger) 33%, var(--text))}
+.bd-danger-33{border-color:color-mix(in srgb,var(--danger) 33%, var(--border))}
+.bg-success-33{background:color-mix(in srgb,var(--success) 33%, transparent)}
+.text-success-33{color:color-mix(in srgb,var(--success) 33%, var(--text))}
+.bd-success-33{border-color:color-mix(in srgb,var(--success) 33%, var(--border))}
+.bg-muted-33{background:color-mix(in srgb,var(--muted) 33%, transparent)}
+.text-muted-33{color:color-mix(in srgb,var(--muted) 33%, var(--text))}
+.bd-muted-33{border-color:color-mix(in srgb,var(--muted) 33%, var(--border))}
+.bg-text-33{background:color-mix(in srgb,var(--text) 33%, transparent)}
+.text-text-33{color:color-mix(in srgb,var(--text) 33%, var(--text))}
+.bd-text-33{border-color:color-mix(in srgb,var(--text) 33%, var(--border))}
+.bg-surface-33{background:color-mix(in srgb,var(--surface) 33%, transparent)}
+.text-surface-33{color:color-mix(in srgb,var(--surface) 33%, var(--text))}
+.bd-surface-33{border-color:color-mix(in srgb,var(--surface) 33%, var(--border))}
+.bg-card-33{background:color-mix(in srgb,var(--card) 33%, transparent)}
+.text-card-33{color:color-mix(in srgb,var(--card) 33%, var(--text))}
+.bd-card-33{border-color:color-mix(in srgb,var(--card) 33%, var(--border))}
+.bg-border-33{background:color-mix(in srgb,var(--border) 33%, transparent)}
+.text-border-33{color:color-mix(in srgb,var(--border) 33%, var(--text))}
+.bd-border-33{border-color:color-mix(in srgb,var(--border) 33%, var(--border))}
+.bg-primary-34{background:color-mix(in srgb,var(--primary) 34%, transparent)}
+.text-primary-34{color:color-mix(in srgb,var(--primary) 34%, var(--text))}
+.bd-primary-34{border-color:color-mix(in srgb,var(--primary) 34%, var(--border))}
+.bg-accent-34{background:color-mix(in srgb,var(--accent) 34%, transparent)}
+.text-accent-34{color:color-mix(in srgb,var(--accent) 34%, var(--text))}
+.bd-accent-34{border-color:color-mix(in srgb,var(--accent) 34%, var(--border))}
+.bg-warning-34{background:color-mix(in srgb,var(--warning) 34%, transparent)}
+.text-warning-34{color:color-mix(in srgb,var(--warning) 34%, var(--text))}
+.bd-warning-34{border-color:color-mix(in srgb,var(--warning) 34%, var(--border))}
+.bg-danger-34{background:color-mix(in srgb,var(--danger) 34%, transparent)}
+.text-danger-34{color:color-mix(in srgb,var(--danger) 34%, var(--text))}
+.bd-danger-34{border-color:color-mix(in srgb,var(--danger) 34%, var(--border))}
+.bg-success-34{background:color-mix(in srgb,var(--success) 34%, transparent)}
+.text-success-34{color:color-mix(in srgb,var(--success) 34%, var(--text))}
+.bd-success-34{border-color:color-mix(in srgb,var(--success) 34%, var(--border))}
+.bg-muted-34{background:color-mix(in srgb,var(--muted) 34%, transparent)}
+.text-muted-34{color:color-mix(in srgb,var(--muted) 34%, var(--text))}
+.bd-muted-34{border-color:color-mix(in srgb,var(--muted) 34%, var(--border))}
+.bg-text-34{background:color-mix(in srgb,var(--text) 34%, transparent)}
+.text-text-34{color:color-mix(in srgb,var(--text) 34%, var(--text))}
+.bd-text-34{border-color:color-mix(in srgb,var(--text) 34%, var(--border))}
+.bg-surface-34{background:color-mix(in srgb,var(--surface) 34%, transparent)}
+.text-surface-34{color:color-mix(in srgb,var(--surface) 34%, var(--text))}
+.bd-surface-34{border-color:color-mix(in srgb,var(--surface) 34%, var(--border))}
+.bg-card-34{background:color-mix(in srgb,var(--card) 34%, transparent)}
+.text-card-34{color:color-mix(in srgb,var(--card) 34%, var(--text))}
+.bd-card-34{border-color:color-mix(in srgb,var(--card) 34%, var(--border))}
+.bg-border-34{background:color-mix(in srgb,var(--border) 34%, transparent)}
+.text-border-34{color:color-mix(in srgb,var(--border) 34%, var(--text))}
+.bd-border-34{border-color:color-mix(in srgb,var(--border) 34%, var(--border))}
+.bg-primary-35{background:color-mix(in srgb,var(--primary) 35%, transparent)}
+.text-primary-35{color:color-mix(in srgb,var(--primary) 35%, var(--text))}
+.bd-primary-35{border-color:color-mix(in srgb,var(--primary) 35%, var(--border))}
+.bg-accent-35{background:color-mix(in srgb,var(--accent) 35%, transparent)}
+.text-accent-35{color:color-mix(in srgb,var(--accent) 35%, var(--text))}
+.bd-accent-35{border-color:color-mix(in srgb,var(--accent) 35%, var(--border))}
+.bg-warning-35{background:color-mix(in srgb,var(--warning) 35%, transparent)}
+.text-warning-35{color:color-mix(in srgb,var(--warning) 35%, var(--text))}
+.bd-warning-35{border-color:color-mix(in srgb,var(--warning) 35%, var(--border))}
+.bg-danger-35{background:color-mix(in srgb,var(--danger) 35%, transparent)}
+.text-danger-35{color:color-mix(in srgb,var(--danger) 35%, var(--text))}
+.bd-danger-35{border-color:color-mix(in srgb,var(--danger) 35%, var(--border))}
+.bg-success-35{background:color-mix(in srgb,var(--success) 35%, transparent)}
+.text-success-35{color:color-mix(in srgb,var(--success) 35%, var(--text))}
+.bd-success-35{border-color:color-mix(in srgb,var(--success) 35%, var(--border))}
+.bg-muted-35{background:color-mix(in srgb,var(--muted) 35%, transparent)}
+.text-muted-35{color:color-mix(in srgb,var(--muted) 35%, var(--text))}
+.bd-muted-35{border-color:color-mix(in srgb,var(--muted) 35%, var(--border))}
+.bg-text-35{background:color-mix(in srgb,var(--text) 35%, transparent)}
+.text-text-35{color:color-mix(in srgb,var(--text) 35%, var(--text))}
+.bd-text-35{border-color:color-mix(in srgb,var(--text) 35%, var(--border))}
+.bg-surface-35{background:color-mix(in srgb,var(--surface) 35%, transparent)}
+.text-surface-35{color:color-mix(in srgb,var(--surface) 35%, var(--text))}
+.bd-surface-35{border-color:color-mix(in srgb,var(--surface) 35%, var(--border))}
+.bg-card-35{background:color-mix(in srgb,var(--card) 35%, transparent)}
+.text-card-35{color:color-mix(in srgb,var(--card) 35%, var(--text))}
+.bd-card-35{border-color:color-mix(in srgb,var(--card) 35%, var(--border))}
+.bg-border-35{background:color-mix(in srgb,var(--border) 35%, transparent)}
+.text-border-35{color:color-mix(in srgb,var(--border) 35%, var(--text))}
+.bd-border-35{border-color:color-mix(in srgb,var(--border) 35%, var(--border))}
+.bg-primary-36{background:color-mix(in srgb,var(--primary) 36%, transparent)}
+.text-primary-36{color:color-mix(in srgb,var(--primary) 36%, var(--text))}
+.bd-primary-36{border-color:color-mix(in srgb,var(--primary) 36%, var(--border))}
+.bg-accent-36{background:color-mix(in srgb,var(--accent) 36%, transparent)}
+.text-accent-36{color:color-mix(in srgb,var(--accent) 36%, var(--text))}
+.bd-accent-36{border-color:color-mix(in srgb,var(--accent) 36%, var(--border))}
+.bg-warning-36{background:color-mix(in srgb,var(--warning) 36%, transparent)}
+.text-warning-36{color:color-mix(in srgb,var(--warning) 36%, var(--text))}
+.bd-warning-36{border-color:color-mix(in srgb,var(--warning) 36%, var(--border))}
+.bg-danger-36{background:color-mix(in srgb,var(--danger) 36%, transparent)}
+.text-danger-36{color:color-mix(in srgb,var(--danger) 36%, var(--text))}
+.bd-danger-36{border-color:color-mix(in srgb,var(--danger) 36%, var(--border))}
+.bg-success-36{background:color-mix(in srgb,var(--success) 36%, transparent)}
+.text-success-36{color:color-mix(in srgb,var(--success) 36%, var(--text))}
+.bd-success-36{border-color:color-mix(in srgb,var(--success) 36%, var(--border))}
+.bg-muted-36{background:color-mix(in srgb,var(--muted) 36%, transparent)}
+.text-muted-36{color:color-mix(in srgb,var(--muted) 36%, var(--text))}
+.bd-muted-36{border-color:color-mix(in srgb,var(--muted) 36%, var(--border))}
+.bg-text-36{background:color-mix(in srgb,var(--text) 36%, transparent)}
+.text-text-36{color:color-mix(in srgb,var(--text) 36%, var(--text))}
+.bd-text-36{border-color:color-mix(in srgb,var(--text) 36%, var(--border))}
+.bg-surface-36{background:color-mix(in srgb,var(--surface) 36%, transparent)}
+.text-surface-36{color:color-mix(in srgb,var(--surface) 36%, var(--text))}
+.bd-surface-36{border-color:color-mix(in srgb,var(--surface) 36%, var(--border))}
+.bg-card-36{background:color-mix(in srgb,var(--card) 36%, transparent)}
+.text-card-36{color:color-mix(in srgb,var(--card) 36%, var(--text))}
+.bd-card-36{border-color:color-mix(in srgb,var(--card) 36%, var(--border))}
+.bg-border-36{background:color-mix(in srgb,var(--border) 36%, transparent)}
+.text-border-36{color:color-mix(in srgb,var(--border) 36%, var(--text))}
+.bd-border-36{border-color:color-mix(in srgb,var(--border) 36%, var(--border))}
+.bg-primary-37{background:color-mix(in srgb,var(--primary) 37%, transparent)}
+.text-primary-37{color:color-mix(in srgb,var(--primary) 37%, var(--text))}
+.bd-primary-37{border-color:color-mix(in srgb,var(--primary) 37%, var(--border))}
+.bg-accent-37{background:color-mix(in srgb,var(--accent) 37%, transparent)}
+.text-accent-37{color:color-mix(in srgb,var(--accent) 37%, var(--text))}
+.bd-accent-37{border-color:color-mix(in srgb,var(--accent) 37%, var(--border))}
+.bg-warning-37{background:color-mix(in srgb,var(--warning) 37%, transparent)}
+.text-warning-37{color:color-mix(in srgb,var(--warning) 37%, var(--text))}
+.bd-warning-37{border-color:color-mix(in srgb,var(--warning) 37%, var(--border))}
+.bg-danger-37{background:color-mix(in srgb,var(--danger) 37%, transparent)}
+.text-danger-37{color:color-mix(in srgb,var(--danger) 37%, var(--text))}
+.bd-danger-37{border-color:color-mix(in srgb,var(--danger) 37%, var(--border))}
+.bg-success-37{background:color-mix(in srgb,var(--success) 37%, transparent)}
+.text-success-37{color:color-mix(in srgb,var(--success) 37%, var(--text))}
+.bd-success-37{border-color:color-mix(in srgb,var(--success) 37%, var(--border))}
+.bg-muted-37{background:color-mix(in srgb,var(--muted) 37%, transparent)}
+.text-muted-37{color:color-mix(in srgb,var(--muted) 37%, var(--text))}
+.bd-muted-37{border-color:color-mix(in srgb,var(--muted) 37%, var(--border))}
+.bg-text-37{background:color-mix(in srgb,var(--text) 37%, transparent)}
+.text-text-37{color:color-mix(in srgb,var(--text) 37%, var(--text))}
+.bd-text-37{border-color:color-mix(in srgb,var(--text) 37%, var(--border))}
+.bg-surface-37{background:color-mix(in srgb,var(--surface) 37%, transparent)}
+.text-surface-37{color:color-mix(in srgb,var(--surface) 37%, var(--text))}
+.bd-surface-37{border-color:color-mix(in srgb,var(--surface) 37%, var(--border))}
+.bg-card-37{background:color-mix(in srgb,var(--card) 37%, transparent)}
+.text-card-37{color:color-mix(in srgb,var(--card) 37%, var(--text))}
+.bd-card-37{border-color:color-mix(in srgb,var(--card) 37%, var(--border))}
+.bg-border-37{background:color-mix(in srgb,var(--border) 37%, transparent)}
+.text-border-37{color:color-mix(in srgb,var(--border) 37%, var(--text))}
+.bd-border-37{border-color:color-mix(in srgb,var(--border) 37%, var(--border))}
+.bg-primary-38{background:color-mix(in srgb,var(--primary) 38%, transparent)}
+.text-primary-38{color:color-mix(in srgb,var(--primary) 38%, var(--text))}
+.bd-primary-38{border-color:color-mix(in srgb,var(--primary) 38%, var(--border))}
+.bg-accent-38{background:color-mix(in srgb,var(--accent) 38%, transparent)}
+.text-accent-38{color:color-mix(in srgb,var(--accent) 38%, var(--text))}
+.bd-accent-38{border-color:color-mix(in srgb,var(--accent) 38%, var(--border))}
+.bg-warning-38{background:color-mix(in srgb,var(--warning) 38%, transparent)}
+.text-warning-38{color:color-mix(in srgb,var(--warning) 38%, var(--text))}
+.bd-warning-38{border-color:color-mix(in srgb,var(--warning) 38%, var(--border))}
+.bg-danger-38{background:color-mix(in srgb,var(--danger) 38%, transparent)}
+.text-danger-38{color:color-mix(in srgb,var(--danger) 38%, var(--text))}
+.bd-danger-38{border-color:color-mix(in srgb,var(--danger) 38%, var(--border))}
+.bg-success-38{background:color-mix(in srgb,var(--success) 38%, transparent)}
+.text-success-38{color:color-mix(in srgb,var(--success) 38%, var(--text))}
+.bd-success-38{border-color:color-mix(in srgb,var(--success) 38%, var(--border))}
+.bg-muted-38{background:color-mix(in srgb,var(--muted) 38%, transparent)}
+.text-muted-38{color:color-mix(in srgb,var(--muted) 38%, var(--text))}
+.bd-muted-38{border-color:color-mix(in srgb,var(--muted) 38%, var(--border))}
+.bg-text-38{background:color-mix(in srgb,var(--text) 38%, transparent)}
+.text-text-38{color:color-mix(in srgb,var(--text) 38%, var(--text))}
+.bd-text-38{border-color:color-mix(in srgb,var(--text) 38%, var(--border))}
+.bg-surface-38{background:color-mix(in srgb,var(--surface) 38%, transparent)}
+.text-surface-38{color:color-mix(in srgb,var(--surface) 38%, var(--text))}
+.bd-surface-38{border-color:color-mix(in srgb,var(--surface) 38%, var(--border))}
+.bg-card-38{background:color-mix(in srgb,var(--card) 38%, transparent)}
+.text-card-38{color:color-mix(in srgb,var(--card) 38%, var(--text))}
+.bd-card-38{border-color:color-mix(in srgb,var(--card) 38%, var(--border))}
+.bg-border-38{background:color-mix(in srgb,var(--border) 38%, transparent)}
+.text-border-38{color:color-mix(in srgb,var(--border) 38%, var(--text))}
+.bd-border-38{border-color:color-mix(in srgb,var(--border) 38%, var(--border))}
+.bg-primary-39{background:color-mix(in srgb,var(--primary) 39%, transparent)}
+.text-primary-39{color:color-mix(in srgb,var(--primary) 39%, var(--text))}
+.bd-primary-39{border-color:color-mix(in srgb,var(--primary) 39%, var(--border))}
+.bg-accent-39{background:color-mix(in srgb,var(--accent) 39%, transparent)}
+.text-accent-39{color:color-mix(in srgb,var(--accent) 39%, var(--text))}
+.bd-accent-39{border-color:color-mix(in srgb,var(--accent) 39%, var(--border))}
+.bg-warning-39{background:color-mix(in srgb,var(--warning) 39%, transparent)}
+.text-warning-39{color:color-mix(in srgb,var(--warning) 39%, var(--text))}
+.bd-warning-39{border-color:color-mix(in srgb,var(--warning) 39%, var(--border))}
+.bg-danger-39{background:color-mix(in srgb,var(--danger) 39%, transparent)}
+.text-danger-39{color:color-mix(in srgb,var(--danger) 39%, var(--text))}
+.bd-danger-39{border-color:color-mix(in srgb,var(--danger) 39%, var(--border))}
+.bg-success-39{background:color-mix(in srgb,var(--success) 39%, transparent)}
+.text-success-39{color:color-mix(in srgb,var(--success) 39%, var(--text))}
+.bd-success-39{border-color:color-mix(in srgb,var(--success) 39%, var(--border))}
+.bg-muted-39{background:color-mix(in srgb,var(--muted) 39%, transparent)}
+.text-muted-39{color:color-mix(in srgb,var(--muted) 39%, var(--text))}
+.bd-muted-39{border-color:color-mix(in srgb,var(--muted) 39%, var(--border))}
+.bg-text-39{background:color-mix(in srgb,var(--text) 39%, transparent)}
+.text-text-39{color:color-mix(in srgb,var(--text) 39%, var(--text))}
+.bd-text-39{border-color:color-mix(in srgb,var(--text) 39%, var(--border))}
+.bg-surface-39{background:color-mix(in srgb,var(--surface) 39%, transparent)}
+.text-surface-39{color:color-mix(in srgb,var(--surface) 39%, var(--text))}
+.bd-surface-39{border-color:color-mix(in srgb,var(--surface) 39%, var(--border))}
+.bg-card-39{background:color-mix(in srgb,var(--card) 39%, transparent)}
+.text-card-39{color:color-mix(in srgb,var(--card) 39%, var(--text))}
+.bd-card-39{border-color:color-mix(in srgb,var(--card) 39%, var(--border))}
+.bg-border-39{background:color-mix(in srgb,var(--border) 39%, transparent)}
+.text-border-39{color:color-mix(in srgb,var(--border) 39%, var(--text))}
+.bd-border-39{border-color:color-mix(in srgb,var(--border) 39%, var(--border))}
+.bg-primary-40{background:color-mix(in srgb,var(--primary) 40%, transparent)}
+.text-primary-40{color:color-mix(in srgb,var(--primary) 40%, var(--text))}
+.bd-primary-40{border-color:color-mix(in srgb,var(--primary) 40%, var(--border))}
+.bg-accent-40{background:color-mix(in srgb,var(--accent) 40%, transparent)}
+.text-accent-40{color:color-mix(in srgb,var(--accent) 40%, var(--text))}
+.bd-accent-40{border-color:color-mix(in srgb,var(--accent) 40%, var(--border))}
+.bg-warning-40{background:color-mix(in srgb,var(--warning) 40%, transparent)}
+.text-warning-40{color:color-mix(in srgb,var(--warning) 40%, var(--text))}
+.bd-warning-40{border-color:color-mix(in srgb,var(--warning) 40%, var(--border))}
+.bg-danger-40{background:color-mix(in srgb,var(--danger) 40%, transparent)}
+.text-danger-40{color:color-mix(in srgb,var(--danger) 40%, var(--text))}
+.bd-danger-40{border-color:color-mix(in srgb,var(--danger) 40%, var(--border))}
+.bg-success-40{background:color-mix(in srgb,var(--success) 40%, transparent)}
+.text-success-40{color:color-mix(in srgb,var(--success) 40%, var(--text))}
+.bd-success-40{border-color:color-mix(in srgb,var(--success) 40%, var(--border))}
+.bg-muted-40{background:color-mix(in srgb,var(--muted) 40%, transparent)}
+.text-muted-40{color:color-mix(in srgb,var(--muted) 40%, var(--text))}
+.bd-muted-40{border-color:color-mix(in srgb,var(--muted) 40%, var(--border))}
+.bg-text-40{background:color-mix(in srgb,var(--text) 40%, transparent)}
+.text-text-40{color:color-mix(in srgb,var(--text) 40%, var(--text))}
+.bd-text-40{border-color:color-mix(in srgb,var(--text) 40%, var(--border))}
+.bg-surface-40{background:color-mix(in srgb,var(--surface) 40%, transparent)}
+.text-surface-40{color:color-mix(in srgb,var(--surface) 40%, var(--text))}
+.bd-surface-40{border-color:color-mix(in srgb,var(--surface) 40%, var(--border))}
+.bg-card-40{background:color-mix(in srgb,var(--card) 40%, transparent)}
+.text-card-40{color:color-mix(in srgb,var(--card) 40%, var(--text))}
+.bd-card-40{border-color:color-mix(in srgb,var(--card) 40%, var(--border))}
+.bg-border-40{background:color-mix(in srgb,var(--border) 40%, transparent)}
+.text-border-40{color:color-mix(in srgb,var(--border) 40%, var(--text))}
+.bd-border-40{border-color:color-mix(in srgb,var(--border) 40%, var(--border))}
+.bg-primary-41{background:color-mix(in srgb,var(--primary) 41%, transparent)}
+.text-primary-41{color:color-mix(in srgb,var(--primary) 41%, var(--text))}
+.bd-primary-41{border-color:color-mix(in srgb,var(--primary) 41%, var(--border))}
+.bg-accent-41{background:color-mix(in srgb,var(--accent) 41%, transparent)}
+.text-accent-41{color:color-mix(in srgb,var(--accent) 41%, var(--text))}
+.bd-accent-41{border-color:color-mix(in srgb,var(--accent) 41%, var(--border))}
+.bg-warning-41{background:color-mix(in srgb,var(--warning) 41%, transparent)}
+.text-warning-41{color:color-mix(in srgb,var(--warning) 41%, var(--text))}
+.bd-warning-41{border-color:color-mix(in srgb,var(--warning) 41%, var(--border))}
+.bg-danger-41{background:color-mix(in srgb,var(--danger) 41%, transparent)}
+.text-danger-41{color:color-mix(in srgb,var(--danger) 41%, var(--text))}
+.bd-danger-41{border-color:color-mix(in srgb,var(--danger) 41%, var(--border))}
+.bg-success-41{background:color-mix(in srgb,var(--success) 41%, transparent)}
+.text-success-41{color:color-mix(in srgb,var(--success) 41%, var(--text))}
+.bd-success-41{border-color:color-mix(in srgb,var(--success) 41%, var(--border))}
+.bg-muted-41{background:color-mix(in srgb,var(--muted) 41%, transparent)}
+.text-muted-41{color:color-mix(in srgb,var(--muted) 41%, var(--text))}
+.bd-muted-41{border-color:color-mix(in srgb,var(--muted) 41%, var(--border))}
+.bg-text-41{background:color-mix(in srgb,var(--text) 41%, transparent)}
+.text-text-41{color:color-mix(in srgb,var(--text) 41%, var(--text))}
+.bd-text-41{border-color:color-mix(in srgb,var(--text) 41%, var(--border))}
+.bg-surface-41{background:color-mix(in srgb,var(--surface) 41%, transparent)}
+.text-surface-41{color:color-mix(in srgb,var(--surface) 41%, var(--text))}
+.bd-surface-41{border-color:color-mix(in srgb,var(--surface) 41%, var(--border))}
+.bg-card-41{background:color-mix(in srgb,var(--card) 41%, transparent)}
+.text-card-41{color:color-mix(in srgb,var(--card) 41%, var(--text))}
+.bd-card-41{border-color:color-mix(in srgb,var(--card) 41%, var(--border))}
+.bg-border-41{background:color-mix(in srgb,var(--border) 41%, transparent)}
+.text-border-41{color:color-mix(in srgb,var(--border) 41%, var(--text))}
+.bd-border-41{border-color:color-mix(in srgb,var(--border) 41%, var(--border))}
+.bg-primary-42{background:color-mix(in srgb,var(--primary) 42%, transparent)}
+.text-primary-42{color:color-mix(in srgb,var(--primary) 42%, var(--text))}
+.bd-primary-42{border-color:color-mix(in srgb,var(--primary) 42%, var(--border))}
+.bg-accent-42{background:color-mix(in srgb,var(--accent) 42%, transparent)}
+.text-accent-42{color:color-mix(in srgb,var(--accent) 42%, var(--text))}
+.bd-accent-42{border-color:color-mix(in srgb,var(--accent) 42%, var(--border))}
+.bg-warning-42{background:color-mix(in srgb,var(--warning) 42%, transparent)}
+.text-warning-42{color:color-mix(in srgb,var(--warning) 42%, var(--text))}
+.bd-warning-42{border-color:color-mix(in srgb,var(--warning) 42%, var(--border))}
+.bg-danger-42{background:color-mix(in srgb,var(--danger) 42%, transparent)}
+.text-danger-42{color:color-mix(in srgb,var(--danger) 42%, var(--text))}
+.bd-danger-42{border-color:color-mix(in srgb,var(--danger) 42%, var(--border))}
+.bg-success-42{background:color-mix(in srgb,var(--success) 42%, transparent)}
+.text-success-42{color:color-mix(in srgb,var(--success) 42%, var(--text))}
+.bd-success-42{border-color:color-mix(in srgb,var(--success) 42%, var(--border))}
+.bg-muted-42{background:color-mix(in srgb,var(--muted) 42%, transparent)}
+.text-muted-42{color:color-mix(in srgb,var(--muted) 42%, var(--text))}
+.bd-muted-42{border-color:color-mix(in srgb,var(--muted) 42%, var(--border))}
+.bg-text-42{background:color-mix(in srgb,var(--text) 42%, transparent)}
+.text-text-42{color:color-mix(in srgb,var(--text) 42%, var(--text))}
+.bd-text-42{border-color:color-mix(in srgb,var(--text) 42%, var(--border))}
+.bg-surface-42{background:color-mix(in srgb,var(--surface) 42%, transparent)}
+.text-surface-42{color:color-mix(in srgb,var(--surface) 42%, var(--text))}
+.bd-surface-42{border-color:color-mix(in srgb,var(--surface) 42%, var(--border))}
+.bg-card-42{background:color-mix(in srgb,var(--card) 42%, transparent)}
+.text-card-42{color:color-mix(in srgb,var(--card) 42%, var(--text))}
+.bd-card-42{border-color:color-mix(in srgb,var(--card) 42%, var(--border))}
+.bg-border-42{background:color-mix(in srgb,var(--border) 42%, transparent)}
+.text-border-42{color:color-mix(in srgb,var(--border) 42%, var(--text))}
+.bd-border-42{border-color:color-mix(in srgb,var(--border) 42%, var(--border))}
+.bg-primary-43{background:color-mix(in srgb,var(--primary) 43%, transparent)}
+.text-primary-43{color:color-mix(in srgb,var(--primary) 43%, var(--text))}
+.bd-primary-43{border-color:color-mix(in srgb,var(--primary) 43%, var(--border))}
+.bg-accent-43{background:color-mix(in srgb,var(--accent) 43%, transparent)}
+.text-accent-43{color:color-mix(in srgb,var(--accent) 43%, var(--text))}
+.bd-accent-43{border-color:color-mix(in srgb,var(--accent) 43%, var(--border))}
+.bg-warning-43{background:color-mix(in srgb,var(--warning) 43%, transparent)}
+.text-warning-43{color:color-mix(in srgb,var(--warning) 43%, var(--text))}
+.bd-warning-43{border-color:color-mix(in srgb,var(--warning) 43%, var(--border))}
+.bg-danger-43{background:color-mix(in srgb,var(--danger) 43%, transparent)}
+.text-danger-43{color:color-mix(in srgb,var(--danger) 43%, var(--text))}
+.bd-danger-43{border-color:color-mix(in srgb,var(--danger) 43%, var(--border))}
+.bg-success-43{background:color-mix(in srgb,var(--success) 43%, transparent)}
+.text-success-43{color:color-mix(in srgb,var(--success) 43%, var(--text))}
+.bd-success-43{border-color:color-mix(in srgb,var(--success) 43%, var(--border))}
+.bg-muted-43{background:color-mix(in srgb,var(--muted) 43%, transparent)}
+.text-muted-43{color:color-mix(in srgb,var(--muted) 43%, var(--text))}
+.bd-muted-43{border-color:color-mix(in srgb,var(--muted) 43%, var(--border))}
+.bg-text-43{background:color-mix(in srgb,var(--text) 43%, transparent)}
+.text-text-43{color:color-mix(in srgb,var(--text) 43%, var(--text))}
+.bd-text-43{border-color:color-mix(in srgb,var(--text) 43%, var(--border))}
+.bg-surface-43{background:color-mix(in srgb,var(--surface) 43%, transparent)}
+.text-surface-43{color:color-mix(in srgb,var(--surface) 43%, var(--text))}
+.bd-surface-43{border-color:color-mix(in srgb,var(--surface) 43%, var(--border))}
+.bg-card-43{background:color-mix(in srgb,var(--card) 43%, transparent)}
+.text-card-43{color:color-mix(in srgb,var(--card) 43%, var(--text))}
+.bd-card-43{border-color:color-mix(in srgb,var(--card) 43%, var(--border))}
+.bg-border-43{background:color-mix(in srgb,var(--border) 43%, transparent)}
+.text-border-43{color:color-mix(in srgb,var(--border) 43%, var(--text))}
+.bd-border-43{border-color:color-mix(in srgb,var(--border) 43%, var(--border))}
+.bg-primary-44{background:color-mix(in srgb,var(--primary) 44%, transparent)}
+.text-primary-44{color:color-mix(in srgb,var(--primary) 44%, var(--text))}
+.bd-primary-44{border-color:color-mix(in srgb,var(--primary) 44%, var(--border))}
+.bg-accent-44{background:color-mix(in srgb,var(--accent) 44%, transparent)}
+.text-accent-44{color:color-mix(in srgb,var(--accent) 44%, var(--text))}
+.bd-accent-44{border-color:color-mix(in srgb,var(--accent) 44%, var(--border))}
+.bg-warning-44{background:color-mix(in srgb,var(--warning) 44%, transparent)}
+.text-warning-44{color:color-mix(in srgb,var(--warning) 44%, var(--text))}
+.bd-warning-44{border-color:color-mix(in srgb,var(--warning) 44%, var(--border))}
+.bg-danger-44{background:color-mix(in srgb,var(--danger) 44%, transparent)}
+.text-danger-44{color:color-mix(in srgb,var(--danger) 44%, var(--text))}
+.bd-danger-44{border-color:color-mix(in srgb,var(--danger) 44%, var(--border))}
+.bg-success-44{background:color-mix(in srgb,var(--success) 44%, transparent)}
+.text-success-44{color:color-mix(in srgb,var(--success) 44%, var(--text))}
+.bd-success-44{border-color:color-mix(in srgb,var(--success) 44%, var(--border))}
+.bg-muted-44{background:color-mix(in srgb,var(--muted) 44%, transparent)}
+.text-muted-44{color:color-mix(in srgb,var(--muted) 44%, var(--text))}
+.bd-muted-44{border-color:color-mix(in srgb,var(--muted) 44%, var(--border))}
+.bg-text-44{background:color-mix(in srgb,var(--text) 44%, transparent)}
+.text-text-44{color:color-mix(in srgb,var(--text) 44%, var(--text))}
+.bd-text-44{border-color:color-mix(in srgb,var(--text) 44%, var(--border))}
+.bg-surface-44{background:color-mix(in srgb,var(--surface) 44%, transparent)}
+.text-surface-44{color:color-mix(in srgb,var(--surface) 44%, var(--text))}
+.bd-surface-44{border-color:color-mix(in srgb,var(--surface) 44%, var(--border))}
+.bg-card-44{background:color-mix(in srgb,var(--card) 44%, transparent)}
+.text-card-44{color:color-mix(in srgb,var(--card) 44%, var(--text))}
+.bd-card-44{border-color:color-mix(in srgb,var(--card) 44%, var(--border))}
+.bg-border-44{background:color-mix(in srgb,var(--border) 44%, transparent)}
+.text-border-44{color:color-mix(in srgb,var(--border) 44%, var(--text))}
+.bd-border-44{border-color:color-mix(in srgb,var(--border) 44%, var(--border))}
